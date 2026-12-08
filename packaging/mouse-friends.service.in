@@ -1,0 +1,14 @@
+[Unit]
+Description=Mouse Friends animated cursor companion
+PartOf=graphical-session.target
+After=graphical-session-pre.target plasma-kwin_wayland.service plasma-plasmashell.service
+
+[Service]
+Type=simple
+ExecStart=@EXECUTABLE@ --daemon
+EnvironmentFile=-@ENVIRONMENT@
+Restart=on-abnormal
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,523 @@
+{
+  "mansion-base": {
+    "width": 260,
+    "height": 820,
+    "clips": []
+  },
+  "mansion-hover-lounge": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        13.0,
+        17.0,
+        204.0,
+        177.0
+      ]
+    ]
+  },
+  "mansion-hover-snacks": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        40.0,
+        245.0,
+        27.0,
+        32.0
+      ]
+    ]
+  },
+  "mansion-hover-drinks": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        63.0,
+        245.0,
+        28.0,
+        32.0
+      ]
+    ]
+  },
+  "mansion-hover-bar": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        122.0,
+        243.0,
+        76.0,
+        40.0
+      ]
+    ]
+  },
+  "mansion-hover-cinema": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        13.0,
+        345.0,
+        204.0,
+        124.0
+      ]
+    ]
+  },
+  "mansion-hover-bedroom": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        13.0,
+        487.0,
+        159.0,
+        160.0
+      ]
+    ]
+  },
+  "mansion-hover-spa": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        171.0,
+        487.0,
+        46.0,
+        160.0
+      ]
+    ]
+  },
+  "mansion-hover-portal": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        171.0,
+        17.0,
+        46.0,
+        70.0
+      ]
+    ]
+  },
+  "mansion-hover-lobby": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        13.0,
+        675.0,
+        204.0,
+        74.0
+      ]
+    ]
+  },
+  "mansion-hover-entrance": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        93.0,
+        759.0,
+        74.0,
+        51.0
+      ]
+    ]
+  },
+  "mansion-hover-nostalgia": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        182.0,
+        681.0,
+        29.0,
+        30.0
+      ]
+    ]
+  },
+  "mansion-hover-coffee": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        87.0,
+        243.0,
+        34.0,
+        37.0
+      ]
+    ]
+  },
+  "mansion-hover-arcade": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        140.0,
+        33.0,
+        33.0,
+        39.0
+      ]
+    ]
+  },
+  "mansion-hover-library": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        27.0,
+        499.0,
+        75.0,
+        32.0
+      ]
+    ]
+  },
+  "mansion-hover-games": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        166.0,
+        134.0,
+        49.0,
+        33.0
+      ]
+    ]
+  },
+  "mansion-hover-garden": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        109.0,
+        695.0,
+        44.0,
+        40.0
+      ]
+    ]
+  },
+  "mansion-cinema": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        27,
+        359,
+        178,
+        98
+      ]
+    ]
+  },
+  "mansion-cooling": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        177,
+        531,
+        34,
+        64
+      ]
+    ]
+  },
+  "mansion-arcade": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        144,
+        37,
+        25,
+        31
+      ]
+    ]
+  },
+  "mansion-reading": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        29,
+        503,
+        75,
+        26
+      ],
+      [
+        26,
+        427,
+        45,
+        31
+      ]
+    ]
+  },
+  "mansion-garden": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        114,
+        703,
+        34,
+        28
+      ]
+    ]
+  },
+  "mansion-game-1": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        173,
+        136,
+        35,
+        27
+      ]
+    ]
+  },
+  "mansion-game-2": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        173,
+        136,
+        35,
+        27
+      ]
+    ]
+  },
+  "mansion-game-3": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        173,
+        136,
+        35,
+        27
+      ]
+    ]
+  },
+  "mansion-refreshment-0": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-1": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-2": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-3": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-4": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-5": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-6": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-7": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-8": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-9": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-10": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-11": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-12": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-13": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-14": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "mansion-refreshment-15": {
+    "width": 260,
+    "height": 820,
+    "clips": [
+      [
+        106,
+        230,
+        40,
+        14
+      ]
+    ]
+  },
+  "nostalgia-sofa": {
+    "width": 96,
+    "height": 48,
+    "clips": []
+  },
+  "nostalgia-bed": {
+    "width": 96,
+    "height": 48,
+    "clips": []
+  },
+  "nostalgia-extended_sofa": {
+    "width": 160,
+    "height": 48,
+    "clips": []
+  },
+  "nostalgia-extended_bed": {
+    "width": 160,
+    "height": 48,
+    "clips": []
+  },
+  "overhead-extended_sofa": {
+    "width": 160,
+    "height": 48,
+    "clips": []
+  },
+  "overhead-extended_bed": {
+    "width": 160,
+    "height": 48,
+    "clips": []
+  }
+}

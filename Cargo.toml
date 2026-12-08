@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/mouse-friends-overlay", "crates/mouse-friends-core", "crates/mouse-friends-art", "crates/mouse-friends-settings", "crates/mouse-friends-kwin", "crates/mouse-friends"]
+resolver = "3"
+
+[workspace.package]
+version = "0.3.0-preview.1"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

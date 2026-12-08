@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4e9">
+  <meta name="description" content="Add animated companions, spider legs, and cozy resting places to your cursor. A free Rust app for KDE Plasma Wayland.">
+  <meta property="og:title" content="Mouse Friends — A little company for your cursor">
+  <meta property="og:description" content="Animated cursor companions for KDE Plasma Wayland. Free, open source, and supported by optional donations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theabsoluteinterface.github.io/mouse-friends/">
+  <meta property="og:image" content="https://theabsoluteinterface.github.io/mouse-friends/media/social.png">
+  <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
+  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mouse Friends — Animated cursor companions for KDE</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap">
+    <a class="brand" href="./"><img src="media/icon.svg" width="36" height="36" alt="">Mouse Friends</a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="source" href="https://github.com/TheAbsoluteInterface/mouse-friends">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> KDE Plasma Wayland <span class="separator">/</span> Source preview</p>
+        <h1 id="title">A little company for your <em>cursor.</em></h1>
+        <p class="lede">Meet Mouse Friends. Give your pointer a companion that glides beside it, send up to five friends into orbit, or take your own cursor for a walk on spider legs.</p>
+        <div class="actions">
+          <a class="button primary" href="#install">Build &amp; install <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="support.html">Support the project <span aria-hidden="true">♡</span></a>
+        </div>
+        <p class="fine">Free to use. Donations are always optional.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="media/orbit.svg" width="720" height="440" alt="Illustration of a cream pointer with five smaller pointers in different colors around its orbit.">
+        <figcaption><span>FIELD NOTES / 01</span><span>Five friends, one orbit</span></figcaption>
+      </figure>
+    </section>
+    <section class="feature-band" id="features" aria-labelledby="feature-title">
+      <div class="wrap">
+        <p class="eyebrow">The good stuff</p>
+        <h2 id="feature-title">Make it yours.</h2>
+        <div class="feature-grid">
+          <article class="card"><span class="badge honey" aria-hidden="true">01</span><h3>Style a friend</h3><p>Pick Honey Bee, Moon Moth, Mint Glider, or a color of your own. Control wings, stripes, size, and how closely your companion follows.</p></article>
+          <article class="card"><span class="badge lilac" aria-hidden="true">02</span><h3>Glide, orbit, or walk</h3><p>Give your companion an orbit, or add jointed spider legs to your main cursor. Tune the two separately.</p></article>
+          <article class="card"><span class="badge mint" aria-hidden="true">03</span><h3>Call it a day</h3><p>Park on a sofa, tuck into a cozy bed, or start a pillow fight. An interactive mansion is available in supported Firefox theater layouts.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap settings" aria-labelledby="settings-title">
+      <div class="section-intro">
+        <p class="eyebrow">A look inside</p>
+        <h2 id="settings-title">Two ways to move.</h2>
+        <p>Set how friends move without changing your own pointer, or tune your walking cursor on its own page.</p>
+      </div>
+      <div class="preview-grid">
+        <figure><a href="media/companion.webp"><img src="media/companion.webp" width="730" height="810" loading="lazy" alt="Mouse Friends settings, showing the Companion Motion page with orbit and follow controls."></a><figcaption>Companion motion</figcaption></figure>
+        <figure><a href="media/spider.webp"><img src="media/spider.webp" width="730" height="810" loading="lazy" alt="Mouse Friends settings, showing the Spider legs page with the jointed cursor preview and leg controls."></a><figcaption>Spider legs</figcaption></figure>
+      </div>
+    </section>
+    <section class="install-band" id="install" aria-labelledby="install-title">
+      <div class="wrap install-grid">
+        <div>
+          <p class="eyebrow">Source install</p>
+          <h2 id="install-title">Meet your new friends.</h2>
+          <p>For Linux with KDE Plasma 6 on Wayland and XWayland. Build on the desktop you’ll use it on: the native module must match its KWin version. Start with the requirements in the install guide.</p>
+          <a class="button secondary" href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Read the install guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <pre aria-label="Install commands"><code>git clone https://github.com/TheAbsoluteInterface/mouse-friends.git
+cd mouse-friends
+./scripts/install.sh
+~/.local/bin/mouse-friends settings</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="./"><img src="media/icon.svg" width="30" height="30" alt="">Mouse Friends</a>
+    <p>Open source. Made for Plasma.</p>
+    <a href="support.html">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a>
+  </footer>
+</body>
+</html>

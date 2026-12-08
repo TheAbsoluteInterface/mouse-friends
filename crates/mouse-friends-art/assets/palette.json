@@ -1,0 +1,232 @@
+{
+  "#c01943": {
+    "role": "body",
+    "factor": 100,
+    "light": false
+  },
+  "#b2173e": {
+    "role": "body",
+    "factor": 108,
+    "light": false
+  },
+  "#cf1b48": {
+    "role": "body",
+    "factor": 108,
+    "light": true
+  },
+  "#af173d": {
+    "role": "body",
+    "factor": 110,
+    "light": false
+  },
+  "#d31b4a": {
+    "role": "body",
+    "factor": 110,
+    "light": true
+  },
+  "#ab163c": {
+    "role": "body",
+    "factor": 112,
+    "light": false
+  },
+  "#d71c4b": {
+    "role": "body",
+    "factor": 112,
+    "light": true
+  },
+  "#a7163a": {
+    "role": "body",
+    "factor": 115,
+    "light": false
+  },
+  "#dd1d4d": {
+    "role": "body",
+    "factor": 115,
+    "light": true
+  },
+  "#a31539": {
+    "role": "body",
+    "factor": 118,
+    "light": false
+  },
+  "#e31d4f": {
+    "role": "body",
+    "factor": 118,
+    "light": true
+  },
+  "#a01538": {
+    "role": "body",
+    "factor": 120,
+    "light": false
+  },
+  "#e61e50": {
+    "role": "body",
+    "factor": 120,
+    "light": true
+  },
+  "#9a1436": {
+    "role": "body",
+    "factor": 125,
+    "light": false
+  },
+  "#f01f54": {
+    "role": "body",
+    "factor": 125,
+    "light": true
+  },
+  "#8e1332": {
+    "role": "body",
+    "factor": 135,
+    "light": false
+  },
+  "#ff255c": {
+    "role": "body",
+    "factor": 135,
+    "light": true
+  },
+  "#84112e": {
+    "role": "body",
+    "factor": 145,
+    "light": false
+  },
+  "#ff396a": {
+    "role": "body",
+    "factor": 145,
+    "light": true
+  },
+  "#80112d": {
+    "role": "body",
+    "factor": 150,
+    "light": false
+  },
+  "#ff4272": {
+    "role": "body",
+    "factor": 150,
+    "light": true
+  },
+  "#650d23": {
+    "role": "body",
+    "factor": 190,
+    "light": false
+  },
+  "#ff8fab": {
+    "role": "body",
+    "factor": 190,
+    "light": true
+  },
+  "#64bea9": {
+    "role": "accent",
+    "factor": 100,
+    "light": false
+  },
+  "#5db09c": {
+    "role": "accent",
+    "factor": 108,
+    "light": false
+  },
+  "#6ccdb7": {
+    "role": "accent",
+    "factor": 108,
+    "light": true
+  },
+  "#5bad9a": {
+    "role": "accent",
+    "factor": 110,
+    "light": false
+  },
+  "#6ed1ba": {
+    "role": "accent",
+    "factor": 110,
+    "light": true
+  },
+  "#59aa97": {
+    "role": "accent",
+    "factor": 112,
+    "light": false
+  },
+  "#70d5bd": {
+    "role": "accent",
+    "factor": 112,
+    "light": true
+  },
+  "#57a593": {
+    "role": "accent",
+    "factor": 115,
+    "light": false
+  },
+  "#73dac2": {
+    "role": "accent",
+    "factor": 115,
+    "light": true
+  },
+  "#55a18f": {
+    "role": "accent",
+    "factor": 118,
+    "light": false
+  },
+  "#76e0c7": {
+    "role": "accent",
+    "factor": 118,
+    "light": true
+  },
+  "#539e8d": {
+    "role": "accent",
+    "factor": 120,
+    "light": false
+  },
+  "#78e4cb": {
+    "role": "accent",
+    "factor": 120,
+    "light": true
+  },
+  "#509887": {
+    "role": "accent",
+    "factor": 125,
+    "light": false
+  },
+  "#7dedd3": {
+    "role": "accent",
+    "factor": 125,
+    "light": true
+  },
+  "#4a8d7d": {
+    "role": "accent",
+    "factor": 135,
+    "light": false
+  },
+  "#88ffe3": {
+    "role": "accent",
+    "factor": 135,
+    "light": true
+  },
+  "#458375": {
+    "role": "accent",
+    "factor": 145,
+    "light": false
+  },
+  "#9bffe8": {
+    "role": "accent",
+    "factor": 145,
+    "light": true
+  },
+  "#437f71": {
+    "role": "accent",
+    "factor": 150,
+    "light": false
+  },
+  "#a4ffea": {
+    "role": "accent",
+    "factor": 150,
+    "light": true
+  },
+  "#356459": {
+    "role": "accent",
+    "factor": 190,
+    "light": false
+  },
+  "#f0fffc": {
+    "role": "accent",
+    "factor": 190,
+    "light": true
+  }
+}

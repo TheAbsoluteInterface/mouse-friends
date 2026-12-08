@@ -1,0 +1,11 @@
+[package]
+name = "mouse-friends-art"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mouse-friends-core = { path = "../mouse-friends-core" }
+anyhow = "1"
+resvg = { version = "0.47", default-features = false }
+serde_json = "1"

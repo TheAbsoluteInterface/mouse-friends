@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Mouse Friends
+Comment=Customize your animated cursor companions
+Exec=@EXECUTABLE@ settings
+Icon=mouse-friends
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+Actions=Park;Stop;
+
+[Desktop Action Park]
+Name=Go to the resting place
+Exec=@EXECUTABLE@ park
+
+[Desktop Action Stop]
+Name=Stop Mouse Friends
+Exec=@EXECUTABLE@ stop
