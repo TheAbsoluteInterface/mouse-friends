@@ -20,6 +20,8 @@ cd mouse-friends
 
 The installer does not run the app or enable autostart. To launch it, open **Mouse Friends** from the application launcher or run `~/.local/bin/mouse-friends settings`. Choose **Desktop → Start automatically when I log in** if you want autostart. `~/.local/bin/mouse-friends --help` lists other commands.
 
+The first Settings launch opens a compatibility and calibration notice. Use **Don't show again** to hide it on later launches, or open it anytime from **General**. Mouse Friends does not use AI at runtime.
+
 The app uses `~/.local/bin/mouse-friends`, `${XDG_DATA_HOME:-$HOME/.local/share}/mouse-friends/`, the `mouse-friends.service` user unit, and `${XDG_CONFIG_HOME:-$HOME/.config}/mouse-friends/settings.json`. To update the install, stop Mouse Friends, update the source, and rerun the installer. Rebuild after any KWin update that changes its plugin ABI. If Qt is installed in a nonstandard location, invoke the installer with `MOUSE_FRIENDS_KWIN_PLUGIN_DIR` set to KWin's full `…/qt6/plugins/kwin/plugins` directory.
 
 ## Switching from Bee Cursor Experimental

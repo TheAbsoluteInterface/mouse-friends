@@ -21,6 +21,6 @@ If you're coming from **Bee Cursor Experimental**, Mouse Friends uses a separate
 
 Bug reports and contributions are welcome. Include your distro, Plasma/KWin versions, and steps to reproduce; don't post a full daemon state file because it can contain window titles. See the [project map](docs/DEVELOPMENT.md) for where to start.
 
-Mouse Friends is free to use. If you enjoy it and would like to help fund development, you can [donate through GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface). Donations are optional and don't unlock features.
+Mouse Friends is free to use. If you enjoy it and would like to help fund development, you can [donate through GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface). The **Donate** button in Settings opens the same Sponsors page. Donations are optional and don't unlock features.
 
 The app, artwork, and site are [MIT-licensed](LICENSE). The [KWin module](crates/mouse-friends-kwin) is [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Dependencies retain their own licenses.

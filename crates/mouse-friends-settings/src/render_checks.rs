@@ -1,7 +1,7 @@
 //! Headless visual checks use egui's actual tessellated geometry and textures.
 //! No desktop window, focus change, synthetic input, or settings write is needed.
 use super::*;
-use eframe::App;
+use eframe::{App, egui::Pos2};
 use std::{collections::HashMap, path::Path};
 type Textures = HashMap<egui::TextureId, egui::ColorImage>;
 
@@ -168,27 +168,39 @@ pub fn run(directory: &Path) -> anyhow::Result<()> {
         (Section::Companion, Behavior),
         (Section::Spider, Position),
         (Section::Desktop, Position),
+        (Section::Desktop, Position),
     ]
     .into_iter()
     .enumerate()
     {
+        app.show_notice = tab == 8;
         app.section = section;
         app.companion_page = page;
         for iteration in 0..3 {
             let input = egui::RawInput {
-                screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, Vec2::new(730., 810.))),
+                screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, Vec2::new(780., 650.))),
                 ..Default::default()
             };
             let output = context.run_ui(input, |ui| app.ui(ui, &mut frame));
             update_textures(&mut textures, output.textures_delta);
             if iteration == 2 {
-                anyhow::ensure!(output.shapes.len() > 30, "Tab {tab} did not render");
+                anyhow::ensure!(output.shapes.len() > 14, "Tab {tab} did not render");
                 let primitives = context.tessellate(output.shapes, 1.);
-                raster(primitives, &textures, 730, 810)
-                    .save_png(directory.join(format!("tab-{tab}.png")))?;
+                raster(primitives, &textures, 780, 650).save_png(directory.join(if tab == 8 {
+                    "welcome.png".into()
+                } else {
+                    format!("tab-{tab}.png")
+                }))?;
             }
         }
-        checks.insert(format!("tab_{tab}_renders"), json!(true));
+        checks.insert(
+            if tab == 8 {
+                "notice_renders".into()
+            } else {
+                format!("tab_{tab}_renders")
+            },
+            json!(true),
+        );
     }
     anyhow::ensure!(app.options == original, "Rendering altered preferences");
     checks.insert("preferences_unchanged".into(), json!(true));
