@@ -64,7 +64,7 @@ impl Tray for FriendsTray {
                         json!({"op":"set","values":{"home_mode":"mansion"}}),
                     ),
                     item(
-                        "Nostalgia mode",
+                        "Sofa only",
                         json!({"op":"set","values":{"home_mode":"nostalgia"}}),
                     ),
                 ],

@@ -530,7 +530,7 @@ impl App {
             self.hide_layer("play")?;
             if self.home.pending.as_ref().is_some_and(|p| now > p.deadline) {
                 self.home.pending = None;
-                self.home.message=if self.mansion_mode(){"Show a YouTube theater video with a wide black space on the right, or choose Nostalgia mode."}else{"Firefox could not be brought forward."}.into();
+                self.home.message=if self.mansion_mode(){"Show a YouTube theater video with a wide black space on the right, or choose Sofa only."}else{"Firefox could not be brought forward."}.into();
             }
         }
         if !self.home.visible {

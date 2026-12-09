@@ -528,19 +528,19 @@ impl SettingsApp {
         look::page_title(ui, "Resting place");
         look::hint(
             ui,
-            "In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there is enough room. Choose Nostalgia mode for toolbar furniture.",
+            "In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there is enough room. Choose Sofa only for toolbar furniture without the mansion.",
         );
         self.check(ui, "rest_enabled", "Show my resting place in Firefox", "");
         self.choice(
             ui,
             "home_mode",
             "Home",
-            &[("mansion", "Mansion mode"), ("nostalgia", "Nostalgia mode")],
+            &[("mansion", "Mansion mode"), ("nostalgia", "Sofa only")],
         );
         self.choice(
             ui,
             "rest_style",
-            "Nostalgia furniture",
+            "Toolbar furniture",
             &[
                 ("sofa", "Cozy sofa"),
                 ("bed", "Cozy bed"),

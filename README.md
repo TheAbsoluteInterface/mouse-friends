@@ -13,7 +13,7 @@
 - **Pick a companion style.** Start with Honey Bee, Moon Moth, Mint Glider, or another preset, then set your own colors, wings, body stripes, size, and opacity. Styles all use your pointer's familiar shape.
 - **Make it move.** Tune the follow distance and glide, or orbit with up to five companions.
 - **Walk on spider legs.** Customize the leg joints, bend, span, and motion separately. Turn off **Show companion** while leaving **Spider mode** on to use just the legs.
-- **Give your friends a place to rest.** Park on a sofa, tuck into bed, or start a pillow fight. In Firefox, the interactive mansion appears in the space to the right of a YouTube video in Theater mode, when the layout leaves enough room and KWin permits screen capture.
+- **Give your friends a place to rest.** Choose **Sofa only** for a toolbar resting place without the mansion, or tuck into bed and start a pillow fight. In Firefox, the interactive mansion appears in the space to the right of a YouTube video in Theater mode, when the layout leaves enough room and KWin permits screen capture.
 
 ## Get started
 
