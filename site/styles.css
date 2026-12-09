@@ -39,7 +39,9 @@ h3 { font-size: 1.28rem; margin-block: .65rem .35rem; letter-spacing: -.025em; }
 .primary:hover { background: #fcd75a; }
 .secondary:hover { background: #ebe7d7; }
 .fine { font-size: .9rem; color: var(--soft); margin-top: .85rem; }
-.hero-art video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.4rem; background: #fff; }
+.orbit-toggle { display: block; width: 100%; padding: 0; border: 0; border-radius: 1.4rem; background: transparent; cursor: pointer; }
+.orbit-toggle:focus-visible { outline: 3px solid #597e27; outline-offset: 5px; }
+.hero-art video { pointer-events: none; display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.4rem; background: #fff; }
 figcaption { font: 650 .8rem/1.4 ui-monospace, monospace; color: var(--soft); padding: .7rem .1rem 0; }
 .hero-art figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 .feature-band { border-block: 1px solid var(--line); background: #efecde; padding-block: clamp(2.65rem, 6vw, 5.25rem); }

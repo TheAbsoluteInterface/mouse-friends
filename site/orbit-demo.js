@@ -1,6 +1,16 @@
-// Keep playback opt-in for visitors who prefer reduced motion.
-const demo = document.querySelector('#orbit-demo video');
+const toggle = document.querySelector('#orbit-demo .orbit-toggle');
+const demo = toggle.querySelector('video');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (demo && !motion.matches) {
-  demo.play().catch(() => {}); // The native controls remain available if autoplay is blocked.
+
+function syncLabel() {
+  toggle.setAttribute('aria-label', demo.paused ? 'Play orbit animation' : 'Pause orbit animation');
 }
+
+toggle.addEventListener('click', () => {
+  if (demo.paused) demo.play().catch(syncLabel);
+  else demo.pause();
+});
+demo.addEventListener('play', syncLabel);
+demo.addEventListener('pause', syncLabel);
+motion.addEventListener('change', ({ matches }) => { if (matches) demo.pause(); });
+if (!motion.matches) demo.play().catch(syncLabel);
