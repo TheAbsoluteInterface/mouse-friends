@@ -432,6 +432,7 @@ impl SettingsApp {
             ui,
             "Adjust the reach, joints, and glide of your main pointer.",
         );
+        self.companion_toggle(ui);
         self.check(
             ui,
             "spider_mode",
@@ -618,13 +619,21 @@ impl SettingsApp {
         self.color(ui, "rest_accent_color", "Pillows and accents");
         self.check(ui, "rest_glow", "Gentle glow while we rest", "");
     }
+    fn companion_toggle(&mut self, ui: &mut egui::Ui) {
+        self.check(
+            ui,
+            "enabled",
+            "Show companion",
+            "Turn this off for spider legs only. It does not change Spider mode.",
+        );
+    }
     fn behavior(&mut self, ui: &mut egui::Ui) {
         look::page_title(ui, "Behavior");
         look::hint(
             ui,
             "Control when the companion is enabled and what happens near the edges of your screen.",
         );
-        self.check(ui, "enabled", "Companion follows cursor", "");
+        self.companion_toggle(ui);
         self.check(
             ui,
             "keep_on_screen",

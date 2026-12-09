@@ -94,7 +94,7 @@ impl Tray for FriendsTray {
             ),
             MenuItem::Separator,
             CheckmarkItem {
-                label: "Companion follows cursor".into(),
+                label: "Show companion".into(),
                 checked: self.enabled,
                 activate: Box::new(|tray: &mut Self| {
                     tray.send(json!({"op":"set","values":{"enabled":!tray.enabled}}))

@@ -370,10 +370,10 @@ impl App {
         self.update_home(now, dt)?;
         let at_home = self.at_home();
         let native_hidden = self.sample.as_ref().is_none_or(|s| s.hidden || !s.opaque);
-        let visible = b(&self.options, "enabled")
-            && !self.locked
+        let cursor_visible = !self.locked
             && self.pointer_ready
             && (!native_hidden || at_home || self.game.is_some());
+        let companion_visible = b(&self.options, "enabled") && cursor_visible;
         let cozy = matches!(self.home.mode, Mode::Cozy(_));
         let playing = matches!(self.home.mode, Mode::Play(_));
         self.reason = if self.locked {
@@ -391,8 +391,8 @@ impl App {
         }
         .into();
         let spider = b(&self.options, "spider_mode");
-        let head =
-            spider && b(&self.options, "pointer_velocity_movement") && visible && !cozy && !playing;
+        let spider_visible = spider && cursor_visible && !cozy && !playing;
+        let head = spider_visible && b(&self.options, "pointer_velocity_movement");
         let config = json!({"op":"configure","head":head,"motion":spider&&!cozy&&!playing,"response_ms":self.options["spider_response_ms"]});
         if config != self.native_config {
             self.desktop.send(config.clone());
@@ -414,13 +414,19 @@ impl App {
                 clockwise: b(&self.options, "orbit_clockwise"),
             },
             if self.playback.active { elapsed } else { dt },
-            visible && !cozy && !playing && !(self.home.rest_visible && self.home.resting),
+            companion_visible
+                && !cozy
+                && !playing
+                && !(self.home.rest_visible && self.home.resting),
         );
         let mut try_loop = false;
         let mut spider_drawn = false;
         let mut live_count = 0;
         let sample = self.resident_sample();
-        if visible && !cozy {
+        if !companion_visible {
+            self.position = None;
+        }
+        if (companion_visible && !cozy) || spider_visible {
             if let Some(sample) = sample.filter(|s| s.image.valid()) {
                 let source = if playing {
                     match &self.home.mode {
@@ -431,149 +437,155 @@ impl App {
                     self.point
                 };
                 if let Some(screen) = self.x11.screen(source) {
-                    let scale = n(&self.options, "scale").min(
-                        n(&self.options, "max_size")
-                            / sample.image.width.max(sample.image.height) as f64,
-                    );
-                    let mut target = source
-                        + Point::new(n(&self.options, "offset_x"), n(&self.options, "offset_y"));
-                    if playing {
-                        target = self.play_bee.unwrap_or(target);
-                    }
-                    let minimum = Point::new(
-                        screen.x + sample.hotspot.x * scale + 4.,
-                        screen.y + sample.hotspot.y * scale + 5.,
-                    );
-                    let maximum = Point::new(
-                        screen.right()
-                            - 1.
-                            - (sample.image.width as f64 - sample.hotspot.x) * scale
-                            - 4.,
-                        screen.bottom()
-                            - 1.
-                            - (sample.image.height as f64 - sample.hotspot.y) * scale
-                            - 3.,
-                    );
-                    if b(&self.options, "keep_on_screen") {
-                        if b(&self.options, "mirror_edges") {
-                            if target.x < minimum.x || target.x > maximum.x {
-                                target.x = source.x - n(&self.options, "offset_x");
-                            }
-                            if target.y < minimum.y || target.y > maximum.y {
-                                target.y = source.y - n(&self.options, "offset_y");
-                            }
-                        }
-                        target.x = target.x.clamp(minimum.x, maximum.x);
-                        target.y = target.y.clamp(minimum.y, maximum.y);
-                    }
-                    let amount = if playing
-                        || self.position.is_none()
-                        || !b(&self.options, "smooth_movement")
-                    {
-                        1.
-                    } else {
-                        -(-dt / (n(&self.options, "response_ms").max(15.) / 1000.)).exp_m1()
-                    };
-                    let mut follow = self.follow.unwrap_or(target).lerp(target, amount);
-                    if b(&self.options, "lock_y") {
-                        follow.y = target.y;
-                    }
-                    self.follow = Some(follow);
-                    let mut position = follow + orbit;
-                    if b(&self.options, "keep_on_screen") {
-                        position.x = position.x.clamp(minimum.x, maximum.x);
-                        position.y = position.y.clamp(minimum.y, maximum.y);
-                    }
-                    self.position = Some(position);
-                    let pad = 32_f64.max(
-                        (sample.image.width.max(sample.image.height) as f64 * scale).ceil() + 10.,
-                    );
-                    let enabled = b(&self.options, "orbit_enabled")
-                        && !playing
-                        && !(self.home.rest_visible && self.home.resting)
-                        && (n(&self.options, "orbit_radius_x") > 0.
-                            || n(&self.options, "orbit_radius_y") > 0.);
-                    let count = if enabled {
-                        self.options["orbit_count"]
-                            .as_u64()
-                            .unwrap_or(1)
-                            .clamp(1, 5) as usize
-                    } else {
-                        1
-                    };
-                    let radius = self.orbit.radius.unwrap_or_default();
-                    let fits = !b(&self.options, "keep_on_screen")
-                        || (target.x - radius.x >= minimum.x
-                            && target.x + radius.x <= maximum.x
-                            && target.y - radius.y >= minimum.y
-                            && target.y + radius.y <= maximum.y);
-                    try_loop = enabled
-                        && fits
-                        && (follow - target).length() < 1e-7
-                        && self.orbit.amount > 0.99999
-                        && self.home.pending.is_none();
-                    if try_loop {
-                        self.update_orbit_loop(now, target, &sample, count, scale, pad);
-                    } else {
-                        self.stop_orbit_loop();
-                    }
                     let mut companion = None;
-                    if !self.playback.active {
-                        live_count = count;
-                        for (index, name) in solar::LAYERS.iter().take(count).enumerate() {
-                            let mut pos = if index == 0 {
-                                position
-                            } else {
-                                follow + self.orbit.companion_offset(index, count)
-                            };
-                            if b(&self.options, "keep_on_screen") {
-                                pos.x = pos.x.clamp(minimum.x, maximum.x);
-                                pos.y = pos.y.clamp(minimum.y, maximum.y);
-                            }
-                            let pixel = Point::new(pos.x.floor(), pos.y.floor());
-                            let fraction = pos - pixel;
-                            let origin = pixel - Point::new(pad, pad);
-                            let key = (!b(&self.options, "wings")
-                                || n(&self.options, "wing_speed") == 0.)
-                                .then_some((sample.serial, sample.hotspot, fraction));
-                            if key.is_some()
-                                && key == self.static_bee[index]
-                                && self.renderer.mapped(name)
-                            {
-                                self.reuse_layer(name, origin)?;
-                            } else {
-                                let picture = graphics::bee(
-                                    &mut self.bee_cache,
-                                    &sample.image,
-                                    sample.hotspot,
-                                    &self.options,
-                                    scale,
-                                    (now * n(&self.options, "wing_speed")) % 1.,
-                                    fraction,
-                                    pad,
-                                )?;
-                                if count == 1 && spider && !playing {
-                                    companion = Some(CompanionFrame {
-                                        origin,
-                                        ink: graphics::bee_ink(
-                                            &sample.image,
-                                            sample.hotspot,
-                                            &self.options,
-                                            scale,
-                                            fraction,
-                                            pad,
-                                            &picture,
-                                        ),
-                                        pixels: picture,
-                                    });
-                                } else {
-                                    self.present_layer(name, origin, &picture)?;
+                    if companion_visible {
+                        let scale = n(&self.options, "scale").min(
+                            n(&self.options, "max_size")
+                                / sample.image.width.max(sample.image.height) as f64,
+                        );
+                        let mut target = source
+                            + Point::new(
+                                n(&self.options, "offset_x"),
+                                n(&self.options, "offset_y"),
+                            );
+                        if playing {
+                            target = self.play_bee.unwrap_or(target);
+                        }
+                        let minimum = Point::new(
+                            screen.x + sample.hotspot.x * scale + 4.,
+                            screen.y + sample.hotspot.y * scale + 5.,
+                        );
+                        let maximum = Point::new(
+                            screen.right()
+                                - 1.
+                                - (sample.image.width as f64 - sample.hotspot.x) * scale
+                                - 4.,
+                            screen.bottom()
+                                - 1.
+                                - (sample.image.height as f64 - sample.hotspot.y) * scale
+                                - 3.,
+                        );
+                        if b(&self.options, "keep_on_screen") {
+                            if b(&self.options, "mirror_edges") {
+                                if target.x < minimum.x || target.x > maximum.x {
+                                    target.x = source.x - n(&self.options, "offset_x");
                                 }
-                                self.static_bee[index] = key;
+                                if target.y < minimum.y || target.y > maximum.y {
+                                    target.y = source.y - n(&self.options, "offset_y");
+                                }
+                            }
+                            target.x = target.x.clamp(minimum.x, maximum.x);
+                            target.y = target.y.clamp(minimum.y, maximum.y);
+                        }
+                        let amount = if playing
+                            || self.position.is_none()
+                            || !b(&self.options, "smooth_movement")
+                        {
+                            1.
+                        } else {
+                            -(-dt / (n(&self.options, "response_ms").max(15.) / 1000.)).exp_m1()
+                        };
+                        let mut follow = self.follow.unwrap_or(target).lerp(target, amount);
+                        if b(&self.options, "lock_y") {
+                            follow.y = target.y;
+                        }
+                        self.follow = Some(follow);
+                        let mut position = follow + orbit;
+                        if b(&self.options, "keep_on_screen") {
+                            position.x = position.x.clamp(minimum.x, maximum.x);
+                            position.y = position.y.clamp(minimum.y, maximum.y);
+                        }
+                        self.position = Some(position);
+                        let pad = 32_f64.max(
+                            (sample.image.width.max(sample.image.height) as f64 * scale).ceil()
+                                + 10.,
+                        );
+                        let enabled = b(&self.options, "orbit_enabled")
+                            && !playing
+                            && !(self.home.rest_visible && self.home.resting)
+                            && (n(&self.options, "orbit_radius_x") > 0.
+                                || n(&self.options, "orbit_radius_y") > 0.);
+                        let count = if enabled {
+                            self.options["orbit_count"]
+                                .as_u64()
+                                .unwrap_or(1)
+                                .clamp(1, 5) as usize
+                        } else {
+                            1
+                        };
+                        let radius = self.orbit.radius.unwrap_or_default();
+                        let fits = !b(&self.options, "keep_on_screen")
+                            || (target.x - radius.x >= minimum.x
+                                && target.x + radius.x <= maximum.x
+                                && target.y - radius.y >= minimum.y
+                                && target.y + radius.y <= maximum.y);
+                        try_loop = enabled
+                            && fits
+                            && (follow - target).length() < 1e-7
+                            && self.orbit.amount > 0.99999
+                            && self.home.pending.is_none();
+                        if try_loop {
+                            self.update_orbit_loop(now, target, &sample, count, scale, pad);
+                        } else {
+                            self.stop_orbit_loop();
+                        }
+                        if !self.playback.active {
+                            live_count = count;
+                            for (index, name) in solar::LAYERS.iter().take(count).enumerate() {
+                                let mut pos = if index == 0 {
+                                    position
+                                } else {
+                                    follow + self.orbit.companion_offset(index, count)
+                                };
+                                if b(&self.options, "keep_on_screen") {
+                                    pos.x = pos.x.clamp(minimum.x, maximum.x);
+                                    pos.y = pos.y.clamp(minimum.y, maximum.y);
+                                }
+                                let pixel = Point::new(pos.x.floor(), pos.y.floor());
+                                let fraction = pos - pixel;
+                                let origin = pixel - Point::new(pad, pad);
+                                let key = (!b(&self.options, "wings")
+                                    || n(&self.options, "wing_speed") == 0.)
+                                    .then_some((sample.serial, sample.hotspot, fraction));
+                                if key.is_some()
+                                    && key == self.static_bee[index]
+                                    && self.renderer.mapped(name)
+                                {
+                                    self.reuse_layer(name, origin)?;
+                                } else {
+                                    let picture = graphics::bee(
+                                        &mut self.bee_cache,
+                                        &sample.image,
+                                        sample.hotspot,
+                                        &self.options,
+                                        scale,
+                                        (now * n(&self.options, "wing_speed")) % 1.,
+                                        fraction,
+                                        pad,
+                                    )?;
+                                    if count == 1 && spider_visible {
+                                        companion = Some(CompanionFrame {
+                                            origin,
+                                            ink: graphics::bee_ink(
+                                                &sample.image,
+                                                sample.hotspot,
+                                                &self.options,
+                                                scale,
+                                                fraction,
+                                                pad,
+                                                &picture,
+                                            ),
+                                            pixels: picture,
+                                        });
+                                    } else {
+                                        self.present_layer(name, origin, &picture)?;
+                                    }
+                                    self.static_bee[index] = key;
+                                }
                             }
                         }
                     }
-                    if spider && !playing {
+                    if spider_visible {
                         self.draw_spider(&sample, source, dt, companion)?;
                         spider_drawn = true;
                     } else {
