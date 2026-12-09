@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="orbit-demo.js"></script>
+  <script defer src="showcases.js"></script>
   <title>Mouse Friends — Animated cursor companions for KDE</title>
 </head>
 <body>
@@ -39,14 +39,24 @@
         </div>
         <p class="fine">Free to use. Donations are always optional.</p>
       </div>
-      <figure class="hero-art" id="orbit-demo">
-        <button class="orbit-toggle" type="button" aria-label="Play orbit animation" aria-describedby="orbit-caption">
-          <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/orbit-demo.webp" aria-hidden="true">
-            <source src="media/orbit-demo.mp4" type="video/mp4">
-          </video>
-        </button>
-        <figcaption id="orbit-caption"><span>Two friends orbiting the pointer</span><a href="media/orbit-demo.mp4">Silent video&nbsp;↗</a></figcaption>
-      </figure>
+      <div class="showcases">
+        <figure class="hero-art" id="orbit-demo">
+          <button class="showcase-toggle" type="button" data-animation="orbit animation" aria-label="Play orbit animation" aria-describedby="orbit-caption">
+            <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/orbit-demo.webp" aria-hidden="true">
+              <source src="media/orbit-demo.mp4" type="video/mp4">
+            </video>
+          </button>
+          <figcaption id="orbit-caption">Companions in orbit</figcaption>
+        </figure>
+        <figure class="hero-art" id="spider-demo">
+          <button class="showcase-toggle" type="button" data-animation="spider legs animation" aria-label="Play spider legs animation" aria-describedby="spider-caption">
+            <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/spider-demo.webp" aria-hidden="true">
+              <source src="media/spider-demo.mp4" type="video/mp4">
+            </video>
+          </button>
+          <figcaption id="spider-caption">Spider legs in motion</figcaption>
+        </figure>
+      </div>
     </section>
     <section class="feature-band" id="features" aria-labelledby="feature-title">
       <div class="wrap">

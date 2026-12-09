@@ -4,15 +4,15 @@
 
 [Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Install](docs/INSTALL.md) · [Support the project](https://github.com/sponsors/TheAbsoluteInterface)
 
-[![Two yellow Mouse Friends companions orbiting the pointer](assets/orbit-demo.gif)](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo)
-
-[Watch the full silent orbit demo](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo).
+| Companions in orbit | Spider legs in motion |
+| --- | --- |
+| [![Two yellow Mouse Friends companions orbiting the pointer](assets/orbit-demo.gif)](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo) | [![A purple pointer walking on articulated spider legs](assets/spider-demo.gif)](https://theabsoluteinterface.github.io/mouse-friends/#spider-demo) |
 
 ## What you can do
 
 - **Pick a companion style.** Start with Honey Bee, Moon Moth, Mint Glider, or another preset, then set your own colors, wings, body stripes, size, and opacity. Styles all use your pointer's familiar shape.
 - **Make it move.** Tune the follow distance and glide, or orbit with up to five companions.
-- **Walk on spider legs.** Customize the leg joints, bend, span, and motion separately from the companion.
+- **Walk on spider legs.** Customize the leg joints, bend, span, and motion separately. Turn off **Show companion** while leaving **Spider mode** on to use just the legs.
 - **Give your friends a place to rest.** Park on a sofa, tuck into bed, or start a pillow fight. In Firefox, the interactive mansion appears in the space to the right of a YouTube video in Theater mode, when the layout leaves enough room and KWin permits screen capture.
 
 ## Get started
