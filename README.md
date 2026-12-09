@@ -4,6 +4,10 @@
 
 [Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Install](docs/INSTALL.md) · [Support the project](https://github.com/sponsors/TheAbsoluteInterface)
 
+[![Two yellow Mouse Friends companions orbiting the pointer](assets/orbit-demo.gif)](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo)
+
+[Watch the full silent orbit demo](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo).
+
 ## What you can do
 
 - **Pick a companion style.** Start with Honey Bee, Moon Moth, Mint Glider, or another preset, then set your own colors, wings, body stripes, size, and opacity. Styles all use your pointer's familiar shape.

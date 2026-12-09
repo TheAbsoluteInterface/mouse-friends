@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="orbit-demo.js"></script>
   <title>Mouse Friends — Animated cursor companions for KDE</title>
 </head>
 <body>
@@ -38,9 +39,12 @@
         </div>
         <p class="fine">Free to use. Donations are always optional.</p>
       </div>
-      <figure class="hero-art">
-        <img src="media/orbit.svg" width="720" height="440" alt="Illustration of a cream pointer with five smaller pointers in different colors around its orbit.">
-        <figcaption><span>FIELD NOTES / 01</span><span>Five friends, one orbit</span></figcaption>
+      <figure class="hero-art" id="orbit-demo">
+        <video width="604" height="564" controls muted playsinline loop preload="metadata" poster="media/orbit-demo.webp" aria-label="Silent demo of two Mouse Friends companions orbiting the pointer" aria-describedby="orbit-caption">
+          <source src="media/orbit-demo.mp4" type="video/mp4">
+          <a href="media/orbit-demo.mp4">Watch the orbit demo</a>
+        </video>
+        <figcaption id="orbit-caption"><span>Two friends orbiting the pointer</span><a href="media/orbit-demo.mp4">Silent video&nbsp;↗</a></figcaption>
       </figure>
     </section>
     <section class="feature-band" id="features" aria-labelledby="feature-title">
