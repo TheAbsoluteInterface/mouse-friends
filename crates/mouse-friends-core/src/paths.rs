@@ -1,4 +1,4 @@
-//! Shared paths for this edition. Never fall back to an experimental install.
+//! Shared paths for Mouse Friends preferences, runtime state, and control.
 use std::{env, io, path::PathBuf};
 
 pub const SERVICE: &str = "mouse-friends.service";

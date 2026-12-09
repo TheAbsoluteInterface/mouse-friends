@@ -2,7 +2,7 @@
 
 **Animated cursor companions for KDE Plasma Wayland.** Give your pointer a little company, send friends into orbit, or make your own cursor walk on spider legs.
 
-[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 3](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.3) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
+[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 4](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.4) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
 
 | Companions in orbit | Spider legs in motion |
 | --- | --- |
@@ -18,8 +18,6 @@
 ## Get started
 
 This is a **source preview** for Linux with **KDE Plasma 6 on Wayland, XWayland, and systemd user services**. The KWin plugin must be built against your running KWin version. See [installation and compatibility](docs/INSTALL.md) before building, or read the [common questions](https://theabsoluteinterface.github.io/mouse-friends/guide.html). GNOME, X11-only sessions, Windows, and macOS are not supported.
-
-If you're coming from **Bee Cursor Experimental**, Mouse Friends uses a separate install and separate settings. Switch between them rather than running both at once; see [switching and recovery](docs/INSTALL.md#switching-from-bee-cursor-experimental).
 
 ## Contribute or donate
 

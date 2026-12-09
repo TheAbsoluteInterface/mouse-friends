@@ -679,15 +679,6 @@ fn main() -> Result<()> {
         std::env::var_os("WAYLAND_DISPLAY").is_some(),
         "Mouse Friends requires a KDE Plasma Wayland session with XWayland"
     );
-    if Command::new("systemctl")
-        .args(["--user", "is-active", "--quiet", "bee-cursor.service"])
-        .status()?
-        .success()
-    {
-        anyhow::bail!(
-            "Bee Cursor Experimental is active. Stop it manually before starting Mouse Friends."
-        );
-    }
     let lock = File::options()
         .read(true)
         .write(true)

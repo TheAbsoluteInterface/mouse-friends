@@ -1,6 +1,6 @@
 # Development map
 
-Mouse Friends started as the Rust version of Bee Cursor Experimental. This repository is a cleaned-up copy of that runtime, not the Assembly experiment or the older Python prototype. Only Rust crates, their build-time vector assets, and the KWin bindings are needed to build it.
+Mouse Friends builds from the Rust workspace, its packaged vector artwork, and the KWin bindings. The public source is standalone and does not require any existing installation.
 
 | Area | Start here |
 | --- | --- |

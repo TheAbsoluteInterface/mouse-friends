@@ -264,23 +264,16 @@ impl Desktop {
                 }
             }
         });
-        let name_has_owner = |name: &str| -> Result<bool> {
-            Ok(connection
-                .call_method(
-                    Some("org.freedesktop.DBus"),
-                    "/org/freedesktop/DBus",
-                    Some("org.freedesktop.DBus"),
-                    "NameHasOwner",
-                    &(name,),
-                )?
-                .body()
-                .deserialize()?)
-        };
-        ensure!(
-            !name_has_owner("local.BeeCursor.Platform")?,
-            "The experimental Bee Cursor plugin is active. Stop Bee Cursor before starting Mouse Friends."
-        );
-        let registered = name_has_owner(SERVICE)?;
+        let registered: bool = connection
+            .call_method(
+                Some("org.freedesktop.DBus"),
+                "/org/freedesktop/DBus",
+                Some("org.freedesktop.DBus"),
+                "NameHasOwner",
+                &(SERVICE,),
+            )?
+            .body()
+            .deserialize()?;
         let mut desktop = Self {
             connection,
             events,
