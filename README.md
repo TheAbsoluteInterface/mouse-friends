@@ -9,7 +9,7 @@
 - **Pick a companion style.** Start with Honey Bee, Moon Moth, Mint Glider, or another preset, then set your own colors, wings, body stripes, size, and opacity. Styles all use your pointer's familiar shape.
 - **Make it move.** Tune the follow distance and glide, or orbit with up to five companions.
 - **Walk on spider legs.** Customize the leg joints, bend, span, and motion separately from the companion.
-- **Give your friends a place to rest.** Park on a sofa, tuck into bed, or start a pillow fight. The interactive mansion is designed for supported Firefox/YouTube theater layouts and needs KWin's capture permission.
+- **Give your friends a place to rest.** Park on a sofa, tuck into bed, or start a pillow fight. In Firefox, the interactive mansion appears in the space to the right of a YouTube video in Theater mode, when the layout leaves enough room and KWin permits screen capture.
 
 ## Get started
 
@@ -19,7 +19,7 @@ If you're coming from **Bee Cursor Experimental**, Mouse Friends uses a separate
 
 ## Contribute or donate
 
-Bug reports and contributions are welcome. Include your distro, Plasma/KWin versions, and steps to reproduce; don't post a full daemon state file because it can contain window titles. See the [project map](docs/DEVELOPMENT.md) for where to start.
+Bug reports and contributions are welcome. Include your distro, Plasma/KWin versions, and steps to reproduce; remove usernames, hostnames, home paths, and window titles from logs or screenshots before sharing. Don’t post the full daemon state file. See the [project map](docs/DEVELOPMENT.md) for where to start.
 
 Mouse Friends is free to use. If you enjoy it and would like to help fund development, you can [donate through GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface). The **Donate** button in Settings opens the same Sponsors page. Donations are optional and don't unlock features.
 

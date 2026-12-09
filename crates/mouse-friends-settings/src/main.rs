@@ -72,7 +72,7 @@ struct SettingsApp {
     status: String,
     error: bool,
     startup: bool,
-    last_sync: Instant,
+    last_sync: Option<Instant>,
     notice_path: PathBuf,
     show_notice: bool,
     hide_notice: bool,
@@ -82,66 +82,79 @@ struct SettingsApp {
     shortcut: String,
 }
 impl SettingsApp {
-    fn new(cc: &eframe::CreationContext<'_>) -> Self {
+    fn new(cc: &eframe::CreationContext<'_>, demo: bool) -> Self {
         look::configure(&cc.egui_ctx);
-        let config = paths::config();
-        let options = settings::load(&config);
-        let notice_path = config.with_file_name("interface.json");
-        let hide_notice = notice::is_hidden(&notice_path);
-        let preset = (|| -> anyhow::Result<_> {
-            let file = std::fs::File::open(
-                config
-                    .with_file_name("presets")
-                    .join("saved-arrangement.json"),
-            )?;
-            let values: Map<String, Value> = serde_json::from_reader(file)?;
-            anyhow::ensure!(!values.is_empty(), "The saved arrangement is empty");
-            Ok(settings::normalize(&Value::Object(values)))
-        })()
-        .map_err(|err| err.to_string());
+        let (options, notice_path, hide_notice, preset) = if demo {
+            (
+                settings::defaults(),
+                PathBuf::new(),
+                false,
+                Err("No saved arrangement in demo mode".into()),
+            )
+        } else {
+            let config = paths::config();
+            let options = settings::load(&config);
+            let notice_path = config.with_file_name("interface.json");
+            let hide_notice = notice::is_hidden(&notice_path);
+            let preset = (|| -> anyhow::Result<_> {
+                let file = std::fs::File::open(
+                    config
+                        .with_file_name("presets")
+                        .join("saved-arrangement.json"),
+                )?;
+                let values: Map<String, Value> = serde_json::from_reader(file)?;
+                anyhow::ensure!(!values.is_empty(), "The saved arrangement is empty");
+                Ok(settings::normalize(&Value::Object(values)))
+            })()
+            .map_err(|err| err.to_string());
+            (options, notice_path, hide_notice, preset)
+        };
         let (sender, receive) = mpsc::channel();
         let (tx, replies) = mpsc::channel();
         let ctx = cc.egui_ctx.clone();
-        let worker = thread::spawn(move || {
-            while let Ok(work) = receive.recv() {
-                let reply = match work {
-                    Work::Stop => break,
-                    Work::Command(revision, payload, close) => Reply {
-                        revision,
-                        result: command(&payload).map_err(|e| e.to_string()),
-                        close,
-                    },
-                    Work::Startup(enabled) => {
-                        let result = std::process::Command::new("systemctl")
-                            .args([
-                                "--user",
-                                if enabled { "enable" } else { "disable" },
-                                paths::SERVICE,
-                            ])
-                            .output();
-                        Reply {
-                            revision: 0,
-                            close: false,
-                            result: result.map_err(|e| e.to_string()).and_then(|out| {
-                                if out.status.success() {
-                                    Ok(json!({"ok":true}))
-                                } else {
-                                    Err(String::from_utf8_lossy(&out.stderr).trim().to_owned())
-                                }
-                            }),
+        let worker = (!demo).then(|| {
+            thread::spawn(move || {
+                while let Ok(work) = receive.recv() {
+                    let reply = match work {
+                        Work::Stop => break,
+                        Work::Command(revision, payload, close) => Reply {
+                            revision,
+                            result: command(&payload).map_err(|e| e.to_string()),
+                            close,
+                        },
+                        Work::Startup(enabled) => {
+                            let result = std::process::Command::new("systemctl")
+                                .args([
+                                    "--user",
+                                    if enabled { "enable" } else { "disable" },
+                                    paths::SERVICE,
+                                ])
+                                .output();
+                            Reply {
+                                revision: 0,
+                                close: false,
+                                result: result.map_err(|e| e.to_string()).and_then(|out| {
+                                    if out.status.success() {
+                                        Ok(json!({"ok":true}))
+                                    } else {
+                                        Err(String::from_utf8_lossy(&out.stderr).trim().to_owned())
+                                    }
+                                }),
+                            }
                         }
+                    };
+                    if tx.send(reply).is_err() {
+                        break;
                     }
-                };
-                if tx.send(reply).is_err() {
-                    break;
+                    ctx.request_repaint();
                 }
-                ctx.request_repaint();
-            }
+            })
         });
-        let startup = std::process::Command::new("systemctl")
-            .args(["--user", "is-enabled", paths::SERVICE])
-            .output()
-            .is_ok_and(|o| o.status.success());
+        let startup = !demo
+            && std::process::Command::new("systemctl")
+                .args(["--user", "is-enabled", paths::SERVICE])
+                .output()
+                .is_ok_and(|o| o.status.success());
         let shortcut = options["rest_shortcut"].as_str().unwrap_or("").to_owned();
         Self {
             look: look::Look::default(),
@@ -156,11 +169,11 @@ impl SettingsApp {
             revision: 0,
             sender,
             replies,
-            worker: Some(worker),
+            worker,
             status: "Changes apply instantly · Saved automatically".into(),
             error: false,
             startup,
-            last_sync: Instant::now(),
+            last_sync: (!demo).then(Instant::now),
             notice_path,
             show_notice: !hide_notice,
             hide_notice,
@@ -514,7 +527,7 @@ impl SettingsApp {
         look::page_title(ui, "Resting place");
         look::hint(
             ui,
-            "Choose a full mansion for YouTube theater mode, or keep the familiar toolbar furniture in Nostalgia mode.",
+            "In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there is enough room. Choose Nostalgia mode for toolbar furniture.",
         );
         self.check(ui, "rest_enabled", "Show my resting place in Firefox", "");
         self.choice(
@@ -739,8 +752,11 @@ impl SettingsApp {
 }
 impl eframe::App for SettingsApp {
     fn ui(&mut self, root: &mut egui::Ui, _: &mut eframe::Frame) {
-        if self.last_sync.elapsed() > Duration::from_millis(500) {
-            self.last_sync = Instant::now();
+        if self
+            .last_sync
+            .is_some_and(|last| last.elapsed() > Duration::from_millis(500))
+        {
+            self.last_sync = Some(Instant::now());
             let _ = self.sender.send(Work::Command(
                 self.revision,
                 json!({"op":"get-settings"}),
@@ -903,6 +919,6 @@ fn main() -> eframe::Result {
     eframe::run_native(
         "Mouse Friends Settings",
         options,
-        Box::new(|cc| Ok(Box::new(SettingsApp::new(cc)))),
+        Box::new(|cc| Ok(Box::new(SettingsApp::new(cc, false)))),
     )
 }

@@ -44,7 +44,7 @@ If switching permanently, disable the old program's autostart before enabling th
 
 - **Settings won't open:** `journalctl --user -u mouse-friends.service -n 50` shows startup errors. Check that you logged in to Plasma **Wayland**, XWayland is available, and the native module built and installed successfully.
 - **KWin cannot load the module:** log in to the newest KWin after updating your system, then rebuild and reinstall. A native module built for one KWin version isn't a portable Linux binary.
-- **The mansion doesn't appear:** compatible Firefox/YouTube theater layouts and KDE's `ScreenShot2` authorization are required. Frames are inspected locally; if KDE denies access, the mansion stays hidden. Other features don't need screen capture. Do not weaken your compositor's capture policy to work around it.
+- **The mansion doesn't appear:** open YouTube in Firefox, choose Theater mode, and select **Resting place → Home → Mansion mode**. The mansion appears to the right of the video when there’s enough space. KDE’s `ScreenShot2` authorization is also required. Frames are inspected locally; if KDE denies access, the mansion stays hidden. Other features don't need screen capture. Do not weaken your compositor's capture policy to work around it.
 - **Need your usual pointer back?** Run `~/.local/bin/mouse-friends stop` or use the tray or launcher action to stop the app. If the desktop session itself crashed, check your cursor theme in Plasma System Settings.
 
 ## Uninstall

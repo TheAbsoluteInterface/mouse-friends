@@ -153,7 +153,7 @@ pub fn run(directory: &Path) -> anyhow::Result<()> {
     std::fs::create_dir_all(directory)?;
     let context = egui::Context::default();
     let creation = eframe::CreationContext::_new_kittest(context.clone());
-    let mut app = SettingsApp::new(&creation);
+    let mut app = SettingsApp::new(&creation, true);
     let original = app.options.clone();
     let mut frame = eframe::Frame::_new_kittest();
     let mut textures = Textures::new();

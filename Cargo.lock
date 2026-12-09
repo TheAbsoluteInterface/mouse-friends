@@ -260,7 +260,7 @@ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "mouse-friends"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "anyhow",
  "mouse-friends-art",
@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "mouse-friends-art"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "anyhow",
  "mouse-friends-core",
@@ -289,7 +289,7 @@ dependencies = [
 
 [[package]]
 name = "mouse-friends-core"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -297,7 +297,7 @@ dependencies = [
 
 [[package]]
 name = "mouse-friends-kwin"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "mouse-friends-core",
  "bytemuck",
@@ -307,7 +307,7 @@ dependencies = [
 
 [[package]]
 name = "mouse-friends-overlay"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "anyhow",
  "serde",
@@ -317,7 +317,7 @@ dependencies = [
 
 [[package]]
 name = "mouse-friends-settings"
-version = "0.3.0-preview.1"
+version = "0.3.0-preview.2"
 dependencies = [
  "anyhow",
  "mouse-friends-art",
