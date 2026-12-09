@@ -3,7 +3,7 @@ members = ["crates/mouse-friends-overlay", "crates/mouse-friends-core", "crates/
 resolver = "3"
 
 [workspace.package]
-version = "0.3.0-preview.2"
+version = "0.3.0-preview.3"
 edition = "2024"
 license = "MIT"
 

@@ -2,7 +2,7 @@
 
 **Animated cursor companions for KDE Plasma Wayland.** Give your pointer a little company, send friends into orbit, or make your own cursor walk on spider legs.
 
-[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Install](docs/INSTALL.md) · [Support the project](https://github.com/sponsors/TheAbsoluteInterface)
+[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 3](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.3) · [Install](docs/INSTALL.md) · [Support the project](https://github.com/sponsors/TheAbsoluteInterface)
 
 | Companions in orbit | Spider legs in motion |
 | --- | --- |

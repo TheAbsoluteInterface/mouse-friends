@@ -22,6 +22,8 @@ The installer does not run the app or enable autostart. To launch it, open **Mou
 
 The first Settings launch opens a compatibility and calibration notice. Use **Don't show again** to hide it on later launches, or open it anytime from **General**. Mouse Friends does not use AI at runtime.
 
+For a walking cursor without a companion, open **Spider legs**, turn on **Spider mode**, and turn off **Show companion**.
+
 The app uses `~/.local/bin/mouse-friends`, `${XDG_DATA_HOME:-$HOME/.local/share}/mouse-friends/`, the `mouse-friends.service` user unit, and `${XDG_CONFIG_HOME:-$HOME/.config}/mouse-friends/settings.json`. To update the install, stop Mouse Friends, update the source, and rerun the installer. Rebuild after any KWin update that changes its plugin ABI. If Qt is installed in a nonstandard location, invoke the installer with `MOUSE_FRIENDS_KWIN_PLUGIN_DIR` set to KWin's full `…/qt6/plugins/kwin/plugins` directory.
 
 ## Switching from Bee Cursor Experimental
