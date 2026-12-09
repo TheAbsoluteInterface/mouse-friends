@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Does Mouse Friends work on your desktop? Learn how to get a cursor companion, orbiting friends, or walking spider legs on KDE Plasma Wayland.">
+  <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/guide.html">
+  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css?v=donate1">
+  <link rel="alternate" type="text/markdown" href="project.md" title="Mouse Friends plain-text guide">
+  <title>Mouse Friends FAQ — Linux cursor companion and KDE Wayland compatibility</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="./"><img src="media/icon.svg" width="34" height="34" alt="">Mouse Friends</a>
+    <nav aria-label="Main navigation"><a href="./#motion">Demos</a><a href="./#install">Install</a><a class="donate-link" href="support.html">Donate <img class="donate-spiral" src="media/donate-spiral.svg" width="16" height="16" alt=""></a></nav>
+    <a class="source" href="https://github.com/TheAbsoluteInterface/mouse-friends">GitHub <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap guide" id="main" tabindex="-1">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Project guide / Questions and answers</p>
+    <h1>Is Mouse Friends <em>for you?</em></h1>
+    <p class="lede">An animated desktop companion for your cursor, not a cursor theme you install in Plasma alone. Here’s what it does and where it works.</p>
+    <div class="guide-content">
+      <article id="companion"><h2>Is there a desktop pet that follows my cursor on Linux?</h2><p>Mouse Friends puts a small animated companion beside your pointer on KDE Plasma Wayland. It follows at a distance you choose and mirrors the pointer’s shape. You can change its colors, stripes, wings, size, and motion. It’s best for someone who wants a cursor companion, not a pet that roams the desktop on its own. <a href="./#orbit-demo">Watch the companion demo</a>.</p></article>
+      <article id="compatibility"><h2>Does Mouse Friends work on KDE Plasma Wayland? What about GNOME, X11, or Windows?</h2><p>It’s a source preview tested on Arch Linux with KDE Plasma 6 on Wayland, XWayland, and systemd user services. GNOME, X11-only sessions, Windows, and macOS are not supported. Other distributions with Plasma Wayland haven’t been verified. The KWin module must be built for your local KWin version. <a href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Check the install requirements</a>.</p></article>
+      <article id="orbit"><h2>Can I make more than one friend orbit my mouse pointer?</h2><p>Yes. In <strong>Companion → Motion &amp; orbit</strong>, enable <strong>Orbit around the pointer</strong> and choose up to five companions. The offset, orbit width, height, speed, and direction are adjustable. <a href="./#orbit-demo">See the real orbit demo</a>.</p></article>
+      <article id="legs-only"><h2>Can I make my cursor walk on spider legs without a companion?</h2><p>Yes. In <strong>Spider legs</strong>, leave <strong>Spider mode</strong> on and turn <strong>Show companion</strong> off. You can tune the leg reach, joints, bend, and main pointer glide independently. <a href="./#spider-demo">Watch the legs-only demo</a>.</p></article>
+      <article id="resting-place"><h2>Where does the YouTube mansion appear?</h2><p>In Firefox, enable the resting place and select <strong>Mansion mode</strong>. The mansion can appear to the right of the video in YouTube Theater mode when there’s room and KWin authorizes screen capture. Orbit and spider legs don’t require screen capture. The current source also offers <strong>Sofa only</strong> for toolbar furniture without the mansion.</p></article>
+      <article id="build"><h2>Can I download a portable Linux binary?</h2><p>No; the published releases are source previews. Build Mouse Friends against the KWin version you use. The installer doesn’t enable autostart, and the first-launch notice explains compatibility and possible calibration. The app doesn’t run AI or provide an automatic calibration tool. <a href="https://github.com/TheAbsoluteInterface/mouse-friends/releases">Browse releases</a>.</p></article>
+      <article id="donations"><h2>Is Mouse Friends free? What does donating unlock?</h2><p>Mouse Friends is free and open source. Donations are optional and don’t unlock features. The <strong>Donate</strong> button in Settings opens the <a href="support.html">website’s donation page</a>. Payments take place on GitHub Sponsors, not on the Mouse Friends site.</p></article>
+    </div>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="./"><img src="media/icon.svg" width="28" height="28" alt="">Mouse Friends</a><div><a href="project.md">Plain-text guide</a><a href="llms.txt">Project index</a><a href="support.html">Donate</a></div></footer>
+</body>
+</html>

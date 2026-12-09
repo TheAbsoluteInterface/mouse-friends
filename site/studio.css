@@ -134,3 +134,17 @@ html[data-scroll-ruler="on"] body { padding-right: var(--ruler-width); }
   h1 { font-size: clamp(2.15rem, 11vw, 2.65rem); }
   .preview-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.donate-spiral { flex: 0 0 auto; transform-origin: 50% 50%; }
+.install-help { margin-top: .85rem; font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .donate-link:is(:hover, :focus-visible) .donate-spiral { animation: donate-turn 1.2s ease-out both; }
+  @keyframes donate-turn { to { transform: rotate(1turn); } }
+}
+@media (max-width: 30rem) { .header .donate-spiral { display: none; } }
+.guide { padding-block: clamp(1.5rem, 5vw, 4rem); }
+.guide h1 { max-width: 15ch; }
+.guide .guide-content { max-width: 50rem; margin-top: 2.2rem; }
+.guide article { padding-block: 1.15rem; border-top: 1px solid var(--line); }
+.guide article h2 { margin-bottom: .45rem; font-size: 1.28rem; line-height: 1.25; letter-spacing: -.025em; }
+.guide article p { color: var(--muted); }

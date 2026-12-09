@@ -1,5 +1,8 @@
 //! Visual styles and navigation for Mouse Friends Settings.
 use eframe::egui::{self, Color32, FontFamily, FontId, Pos2, Rect, RichText, Stroke, Vec2};
+use std::{f32::consts::TAU, time::Duration};
+
+const DONATE_URL: &str = "https://theabsoluteinterface.github.io/mouse-friends/support.html";
 pub fn color(hex: &str) -> Color32 {
     let rgb = mouse_friends_art::parse_color(hex).unwrap();
     Color32::from_rgb(rgb[0], rgb[1], rgb[2])
@@ -86,6 +89,7 @@ pub fn page_title(ui: &mut egui::Ui, title: &str) {
 #[derive(Default)]
 pub struct Look {
     logo: Option<egui::TextureHandle>,
+    donate_hover_start: Option<f64>,
 }
 
 pub fn primary(label: &str) -> egui::Button<'static> {
@@ -125,17 +129,44 @@ impl Look {
                 hint(ui, "Settings");
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui
-                    .add_sized([100., 34.], primary("Donate"))
-                    .on_hover_text("Optional support via GitHub Sponsors")
-                    .clicked()
-                {
-                    ui.ctx().open_url(egui::OpenUrl::new_tab(
-                        "https://github.com/sponsors/TheAbsoluteInterface",
-                    ));
-                }
+                self.donate(ui);
             });
         });
+    }
+
+    fn donate(&mut self, ui: &mut egui::Ui) -> egui::Response {
+        // The spiral occupies the space to the left of the text, not a separate hit target.
+        let response = ui
+            .add_sized([110., 34.], primary("    Donate"))
+            .on_hover_text("Open the Mouse Friends donation page");
+        if response.clicked() {
+            ui.ctx().open_url(egui::OpenUrl::new_tab(DONATE_URL));
+        }
+        let mut angle = 0.;
+        if (response.hovered() || response.has_focus()) && ui.style().animation_time > 0. {
+            let now = ui.input(|input| input.time);
+            let start = *self.donate_hover_start.get_or_insert(now);
+            let progress = ((now - start) / 1.2).clamp(0., 1.) as f32;
+            angle = TAU * (1. - (1. - progress).powi(2));
+            if progress < 1. {
+                ui.ctx().request_repaint_after(Duration::from_millis(33));
+            }
+        } else {
+            self.donate_hover_start = None;
+        }
+        let center = Pos2::new(response.rect.left() + 17., response.rect.center().y);
+        let points = (0..=32)
+            .map(|step| {
+                let t = step as f32 / 32.;
+                let a = angle + TAU * 1.6 * t;
+                center + Vec2::new(a.cos(), a.sin()) * (0.7 + 5.7 * t)
+            })
+            .collect();
+        ui.painter().add(egui::Shape::line(
+            points,
+            Stroke::new(1.3, color("#3d492a")),
+        ));
+        response
     }
 }
 
@@ -230,4 +261,42 @@ pub fn spin(ui: &mut egui::Ui, value: &mut f64, limits: [f64; 2], suffix: &str) 
         .changed()
     })
     .inner
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn donate_click_opens_the_public_mouse_friends_page() {
+        let ctx = egui::Context::default();
+        let mut look = Look::default();
+        let mut position = Pos2::ZERO;
+        let _ = ctx.run_ui(egui::RawInput::default(), |ui| {
+            position = look.donate(ui).rect.center();
+        });
+        let press = |pressed| egui::Event::PointerButton {
+            pos: position,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        let frame = |events| egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let _ = ctx.run_ui(
+            frame(vec![egui::Event::PointerMoved(position), press(true)]),
+            |ui| {
+                look.donate(ui);
+            },
+        );
+        let opened = ctx.run_ui(frame(vec![press(false)]), |ui| {
+            look.donate(ui);
+        });
+        assert!(opened.platform_output.commands.iter().any(|command| matches!(
+            command,
+            egui::OutputCommand::OpenUrl(url) if url.url == "https://theabsoluteinterface.github.io/mouse-friends/support.html"
+        )));
+    }
 }

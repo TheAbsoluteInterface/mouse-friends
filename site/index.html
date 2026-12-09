@@ -12,11 +12,32 @@
   <meta property="og:image" content="https://theabsoluteinterface.github.io/mouse-friends/media/social.png">
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=donate1">
   <script defer src="ruler.js"></script>
   <script defer src="showcases.js"></script>
   <link rel="alternate" type="text/markdown" title="Mouse Friends project notes" href="project.md">
   <link rel="alternate" type="text/plain" title="Mouse Friends plain-text index" href="llms.txt">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mouse Friends",
+  "description": "A free, open-source animated cursor companion for KDE Plasma Wayland. Add orbiting friends, optional walking spider legs, or a resting place.",
+  "url": "https://theabsoluteinterface.github.io/mouse-friends/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Linux with KDE Plasma 6 on Wayland and XWayland",
+  "softwareVersion": "0.3.0-preview.3",
+  "isAccessibleForFree": true,
+  "softwareHelp": "https://theabsoluteinterface.github.io/mouse-friends/guide.html",
+  "sameAs": "https://github.com/TheAbsoluteInterface/mouse-friends",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "url": "https://theabsoluteinterface.github.io/mouse-friends/#install"
+  }
+}
+  </script>
   <title>Mouse Friends — Animated cursor companions for KDE</title>
 </head>
 <body id="top">
@@ -25,7 +46,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="./"><img src="media/icon.svg" width="34" height="34" alt="">Mouse Friends</a>
       <nav aria-label="Main navigation">
-        <a href="#motion">Demos</a><a href="#features">Features</a><a href="#install">Install</a><a href="support.html">Donate</a>
+        <a href="#motion">Demos</a><a href="#features">Features</a><a href="#install">Install</a><a class="donate-link" href="support.html">Donate <img class="donate-spiral" src="media/donate-spiral.svg" width="16" height="16" alt=""></a>
       </nav>
       <a class="source" href="https://github.com/TheAbsoluteInterface/mouse-friends">GitHub <span aria-hidden="true">↗</span></a>
     </div>
@@ -92,6 +113,7 @@
               <a class="button primary" href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Install guide <span aria-hidden="true">↗</span></a>
               <a class="button secondary" href="https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.3">Source preview 3</a>
             </div>
+            <p class="install-help"><a href="guide.html#compatibility">Check compatibility and common questions</a></p>
           </div>
           <div class="terminal"><p>TERMINAL <span aria-hidden="true">● ● ●</span></p><pre aria-label="Install commands"><code>git clone https://github.com/TheAbsoluteInterface/mouse-friends.git
 cd mouse-friends
@@ -104,7 +126,7 @@ cd mouse-friends
   <footer class="wrap footer">
     <a class="brand" href="./"><img src="media/icon.svg" width="28" height="28" alt="">Mouse Friends</a>
     <p>Free to use. Donations are optional.</p>
-    <div><a href="project.md">Plain-text guide</a><a href="support.html">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="#top">Back to top ↑</a></div>
+    <div><a href="guide.html">Questions &amp; answers</a><a href="project.md">Plain-text guide</a><a href="support.html">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="#top">Back to top ↑</a></div>
   </footer>
   <div class="ruler" id="scroll-ruler" hidden>
     <span class="ruler-name" aria-hidden="true">SCROLL</span>

@@ -3,6 +3,7 @@
 > Mouse Friends is a free, open-source desktop app that adds animated cursor companions and optional walking spider legs. It has been tested on Linux with KDE Plasma 6 on Wayland and XWayland.
 
 - [Project guide (Markdown)](https://theabsoluteinterface.github.io/mouse-friends/project.md): Compatibility, what the app does, limitations, and where to get it.
+- [Frequently asked questions](https://theabsoluteinterface.github.io/mouse-friends/guide.html): Answers about a Linux desktop pet that follows the cursor, legs-only mode, supported desktops, and build requirements.
 - [Website and real demos](https://theabsoluteinterface.github.io/mouse-friends/): Looping demos of the orbit and spider modes.
 - [GitHub repository](https://github.com/TheAbsoluteInterface/mouse-friends): Source, changes, and issue tracker.
 - [Installation requirements](https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md): Build from source against the local KWin version.
