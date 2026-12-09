@@ -2,7 +2,7 @@
 
 **Animated cursor companions for KDE Plasma Wayland.** Give your pointer a little company, send friends into orbit, or make your own cursor walk on spider legs.
 
-[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 4](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.4) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
+[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 5](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.5) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
 
 | Companions in orbit | Spider legs in motion |
 | --- | --- |
@@ -23,6 +23,6 @@ This is a **source preview** for Linux with **KDE Plasma 6 on Wayland, XWayland,
 
 Bug reports and contributions are welcome. Include your distro, Plasma/KWin versions, and steps to reproduce; remove usernames, hostnames, home paths, and window titles from logs or screenshots before sharing. Don’t post the full daemon state file. See the [project map](docs/DEVELOPMENT.md) for where to start.
 
-Mouse Friends is free to use. If you enjoy it and would like to help fund development, you can [donate through GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface). The **Donate** button in Settings opens the [donation page](https://theabsoluteinterface.github.io/mouse-friends/support.html), where you can continue to GitHub Sponsors. Donations are optional and don't unlock features.
+Mouse Friends is free to use. If you enjoy it and would like to help fund development, you can [donate through GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface). The **Donate** button in Settings opens GitHub Sponsors directly. Donations are optional and don't unlock features.
 
 The app, artwork, and site are [MIT-licensed](LICENSE). The [KWin module](crates/mouse-friends-kwin) is [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Dependencies retain their own licenses.

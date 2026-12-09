@@ -2,7 +2,7 @@
 use eframe::egui::{self, Color32, FontFamily, FontId, Pos2, Rect, RichText, Stroke, Vec2};
 use std::{f32::consts::TAU, time::Duration};
 
-const DONATE_URL: &str = "https://theabsoluteinterface.github.io/mouse-friends/support.html";
+const DONATE_URL: &str = "https://github.com/sponsors/TheAbsoluteInterface";
 pub fn color(hex: &str) -> Color32 {
     let rgb = mouse_friends_art::parse_color(hex).unwrap();
     Color32::from_rgb(rgb[0], rgb[1], rgb[2])
@@ -138,7 +138,7 @@ impl Look {
         // The spiral occupies the space to the left of the text, not a separate hit target.
         let response = ui
             .add_sized([110., 34.], primary("    Donate"))
-            .on_hover_text("Open the Mouse Friends donation page");
+            .on_hover_text("Open GitHub Sponsors");
         if response.clicked() {
             ui.ctx().open_url(egui::OpenUrl::new_tab(DONATE_URL));
         }
@@ -268,7 +268,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn donate_click_opens_the_public_mouse_friends_page() {
+    fn donate_click_opens_github_sponsors() {
         let ctx = egui::Context::default();
         let mut look = Look::default();
         let mut position = Pos2::ZERO;
@@ -296,7 +296,7 @@ mod tests {
         });
         assert!(opened.platform_output.commands.iter().any(|command| matches!(
             command,
-            egui::OutputCommand::OpenUrl(url) if url.url == "https://theabsoluteinterface.github.io/mouse-friends/support.html"
+            egui::OutputCommand::OpenUrl(url) if url.url == "https://github.com/sponsors/TheAbsoluteInterface"
         )));
     }
 }

@@ -26,6 +26,6 @@ Mouse Friends is free. Donations through [GitHub Sponsors](https://github.com/sp
 - **I want multiple orbiting friends.** In **Companion → Motion & orbit**, turn on **Orbit around the pointer** and choose up to five companions. Motion and appearance can be set independently.
 - **Will it work on GNOME, X11-only, or Windows?** Those sessions are not supported. On other Linux distributions with Plasma Wayland, check the requirements; the reference setup is Arch Linux and the KWin module must match the current compositor.
 - **Does it need screen capture?** Orbit and spider legs do not. KWin’s screen-capture authorization is needed for the Firefox Theater mode mansion; capture is inspected locally.
-- **What happens if I press Donate?** Settings opens the [website donation page](https://theabsoluteinterface.github.io/mouse-friends/support.html). GitHub Sponsors handles payments if you choose to continue.
+- **What happens if I press Donate?** Settings opens [GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface) directly. Contributions are optional.
 
 For shareable answers in a browser, see the [HTML FAQ](https://theabsoluteinterface.github.io/mouse-friends/guide.html). For in-depth details, use the repository’s installation guide and release notes.
