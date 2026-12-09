@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ec">
+  <meta name="theme-color" content="#f6f5ef">
   <meta name="description" content="Give your cursor an orbiting companion, spider legs, or a cozy place to rest. A free and open source desktop app for KDE Plasma Wayland.">
   <meta property="og:title" content="Mouse Friends — Move with company">
   <meta property="og:description" content="Animated cursor companions for KDE Plasma Wayland. Free, open source, and supported by optional donations.">
@@ -12,9 +12,11 @@
   <meta property="og:image" content="https://theabsoluteinterface.github.io/mouse-friends/media/social.png">
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
   <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="scroll-ruler.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="ruler.js"></script>
   <script defer src="showcases.js"></script>
+  <link rel="alternate" type="text/markdown" title="Mouse Friends project notes" href="project.md">
+  <link rel="alternate" type="text/plain" title="Mouse Friends plain-text index" href="llms.txt">
   <title>Mouse Friends — Animated cursor companions for KDE</title>
 </head>
 <body id="top">
@@ -29,30 +31,17 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> A cursor companion for Linux</p>
-        <h1 id="title">Move with <em>company.</em></h1>
-        <p class="lede">Some days your cursor needs a friend. Other days it needs eight legs. Mouse Friends does both.</p>
-        <div class="actions">
-          <a class="button primary" href="#install">Build &amp; install <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#motion">See it in motion <span aria-hidden="true">↓</span></a>
+    <section class="wrap hero" id="motion" aria-labelledby="title">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> KDE Plasma Wayland · Source preview 03</p>
+          <h1 id="title">Give your cursor <em>company.</em></h1>
         </div>
+        <a class="button primary hero-install" href="#install">Build &amp; install <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-spec" aria-label="Project details">
-        <div class="spec-top"><span>DESKTOP UTILITY</span><span>#01</span></div>
-        <dl>
-          <div><dt>Platform</dt><dd>KDE Plasma Wayland</dd></div>
-          <div><dt>Release</dt><dd>Source preview 03</dd></div>
-          <div><dt>Price</dt><dd>Free / open source</dd></div>
-        </dl>
-      </div>
-    </section>
-    <section class="wrap motion" id="motion" aria-labelledby="motion-title">
-      <div class="section-bar"><h2 id="motion-title">In motion</h2><p>01 / Recorded on KDE</p></div>
       <div class="showcases">
         <figure class="showcase" id="orbit-demo">
-          <figcaption id="orbit-caption"><span class="scene-num">01</span> Companions in orbit <span class="scene-tag">FOLLOW / ORBIT</span></figcaption>
+          <figcaption id="orbit-caption"><span class="scene-num" aria-hidden="true">01</span> Companions in orbit</figcaption>
           <button class="showcase-toggle" type="button" data-animation="orbit animation" aria-label="Play orbit animation" aria-describedby="orbit-caption">
             <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/orbit-demo.webp" aria-hidden="true">
               <source src="media/orbit-demo.mp4" type="video/mp4">
@@ -60,7 +49,7 @@
           </button>
         </figure>
         <figure class="showcase" id="spider-demo">
-          <figcaption id="spider-caption"><span class="scene-num">02</span> Spider legs in motion <span class="scene-tag">SPIDER MODE</span></figcaption>
+          <figcaption id="spider-caption"><span class="scene-num" aria-hidden="true">02</span> Spider legs in motion</figcaption>
           <button class="showcase-toggle" type="button" data-animation="spider legs animation" aria-label="Play spider legs animation" aria-describedby="spider-caption">
             <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/spider-demo.webp" aria-hidden="true">
               <source src="media/spider-demo.mp4" type="video/mp4">
@@ -68,15 +57,15 @@
           </button>
         </figure>
       </div>
-      <p class="demo-hint">Click either demo to pause or resume it.</p>
+      <div class="hero-caption"><p>Orbiting friends and an eight-legged cursor. Free, open source, and built for Linux.</p><p>Tap a demo to pause or resume.</p></div>
     </section>
     <section class="wrap section" id="features" aria-labelledby="features-title">
       <div class="section-bar"><p>02 / Features</p><p>Pick what moves</p></div>
       <h2 class="display" id="features-title">Make it <em>yours.</em></h2>
       <div class="feature-grid">
-        <article class="feature honey"><span class="feature-index" aria-hidden="true">01</span><h3>Find your orbit.</h3><p>Set the glide and distance, or send up to five companions into orbit. Start with Honey Bee, Moon Moth, or Mint Glider and make the colors your own.</p></article>
-        <article class="feature lilac"><span class="feature-index" aria-hidden="true">02</span><h3>Walk on eight legs.</h3><p>Tune the joints, bend, and glide. For a walking cursor on its own, leave <strong>Spider mode</strong> on and turn off <strong>Show companion</strong>.</p></article>
-        <article class="feature mint"><span class="feature-index" aria-hidden="true">03</span><h3>Make yourself at home.</h3><p>Choose <strong>Sofa only</strong> for a toolbar resting place, tuck into bed, or start a pillow fight. In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there’s room and KDE allows capture.</p></article>
+        <article class="feature"><span class="feature-index" aria-hidden="true">01</span><h3>Find your orbit.</h3><p>Set the glide and distance, or send up to five companions into orbit. Start with Honey Bee, Moon Moth, or Mint Glider and make the colors your own.</p></article>
+        <article class="feature"><span class="feature-index" aria-hidden="true">02</span><h3>Walk on eight legs.</h3><p>Tune the joints, bend, and glide. For a walking cursor on its own, leave <strong>Spider mode</strong> on and turn off <strong>Show companion</strong>.</p></article>
+        <article class="feature"><span class="feature-index" aria-hidden="true">03</span><h3>Make yourself at home.</h3><p>Choose <strong>Sofa only</strong> for a toolbar resting place, tuck into bed, or start a pillow fight. In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there’s room and KDE allows capture.</p></article>
       </div>
     </section>
     <section class="wrap section" id="settings" aria-labelledby="settings-title">
@@ -115,7 +104,7 @@ cd mouse-friends
   <footer class="wrap footer">
     <a class="brand" href="./"><img src="media/icon.svg" width="28" height="28" alt="">Mouse Friends</a>
     <p>Free to use. Donations are optional.</p>
-    <div><a href="support.html">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="#top">Back to top ↑</a></div>
+    <div><a href="project.md">Plain-text guide</a><a href="support.html">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="#top">Back to top ↑</a></div>
   </footer>
   <div class="ruler" id="scroll-ruler" hidden>
     <span class="ruler-name" aria-hidden="true">SCROLL</span>
