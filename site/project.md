@@ -16,7 +16,7 @@ Mouse Friends adds little animated companions to your cursor on KDE Plasma Wayla
 
 ## Price and source
 
-Mouse Friends is free. Donations through [GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface) are optional and do not unlock features. The app, art, and website are MIT-licensed; the KWin module is GPL-2.0-or-later. See the [source repository](https://github.com/TheAbsoluteInterface/mouse-friends) and [releases](https://github.com/TheAbsoluteInterface/mouse-friends/releases).
+Mouse Friends is free. Donations through [GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface) are optional and do not unlock features. The app, art, and website are MIT-licensed; the KWin module is GPL-2.0-or-later. The website fonts are distributed under the SIL Open Font License 1.1. See the [source repository](https://github.com/TheAbsoluteInterface/mouse-friends) and [releases](https://github.com/TheAbsoluteInterface/mouse-friends/releases).
 
 *Field note 00: Honey Bee can orbit, but it still hasn't learned to make honey.*
 

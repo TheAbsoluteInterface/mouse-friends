@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ef">
+  <meta name="theme-color" content="#fffbf0">
   <meta name="description" content="Give your cursor an orbiting companion, spider legs, or a cozy place to rest. A free and open source desktop app for KDE Plasma Wayland.">
-  <meta property="og:title" content="Mouse Friends — Move with company">
+  <meta property="og:title" content="Mouse Friends — Give your cursor some company">
   <meta property="og:description" content="Animated cursor companions for KDE Plasma Wayland. Free, open source, and supported by optional donations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theabsoluteinterface.github.io/mouse-friends/">
   <meta property="og:image" content="https://theabsoluteinterface.github.io/mouse-friends/media/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A winged yellow cursor and a purple spider cursor beside the words Give your cursor some company.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
-  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="studio.css?v=donate1">
+  <link rel="icon" href="media/friends.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=friends1">
   <script defer src="ruler.js"></script>
-  <script defer src="showcases.js"></script>
+  <script defer src="showcases.js?v=friends1"></script>
   <link rel="alternate" type="text/markdown" title="Mouse Friends project notes" href="project.md">
   <link rel="alternate" type="text/plain" title="Mouse Friends plain-text index" href="llms.txt">
   <script type="application/ld+json">
@@ -44,25 +49,34 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><img src="media/icon.svg" width="34" height="34" alt="">Mouse Friends</a>
+      <a class="brand" href="./"><img src="media/friends.svg" width="46" height="41" alt="">Mouse Friends</a>
       <nav aria-label="Main navigation">
-        <a href="#motion">Demos</a><a href="#features">Features</a><a href="#install">Install</a><a class="donate-link" href="https://github.com/sponsors/TheAbsoluteInterface">Donate <img class="donate-spiral" src="media/donate-spiral.svg" width="16" height="16" alt=""></a>
+        <a href="#motion">Demos</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="guide.html">FAQ</a>
       </nav>
-      <a class="source" href="https://github.com/TheAbsoluteInterface/mouse-friends">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="source" href="https://github.com/TheAbsoluteInterface/mouse-friends" aria-label="Mouse Friends on GitHub"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.08.55-.17.55-.38 0-.2-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+        <a class="button donate-link" href="https://github.com/sponsors/TheAbsoluteInterface"><span class="heart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 5.5a5.1 5.1 0 0 0-7.3 0L12 6.8l-1.2-1.3a5.16 5.16 0 0 0-7.3 7.3l8.5 8 8.5-8a5.17 5.17 0 0 0 0-7.3Z"/></svg><img class="donate-spiral" src="media/donate-spiral.svg" width="20" height="20" alt=""></span>Donate</a>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap hero" id="motion" aria-labelledby="title">
+    <section class="hero" aria-labelledby="title">
       <div class="hero-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> KDE Plasma Wayland · Source preview 05</p>
-          <h1 id="title">Give your cursor <em>company.</em></h1>
-        </div>
-        <a class="button primary hero-install" href="#install">Build &amp; install <span aria-hidden="true">↗</span></a>
+        <img class="mascot wing" src="media/wing.svg" alt="" width="380" height="310">
+        <img class="mascot walker" src="media/walker.svg" alt="" width="380" height="310">
+        <h1 id="title">Give your cursor<br>some <em>company.</em></h1>
+        <p>Free, open-source cursor companions for Linux with KDE Plasma.</p>
+        <a class="button primary" href="#install"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg> Install Mouse Friends</a>
       </div>
-      <div class="showcases">
+      <div class="wrap showcases" id="motion">
         <figure class="showcase" id="orbit-demo">
-          <figcaption id="orbit-caption"><span class="scene-num" aria-hidden="true">01</span> Companions in orbit</figcaption>
+          <figcaption>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="11" ry="5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="8" r="1.6" fill="currentColor"/></g></svg><span id="orbit-caption">Orbiting friends</span>
+            <button type="button" class="expand" hidden aria-label="Enlarge orbiting friends demo" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+          </figcaption>
           <button class="showcase-toggle" type="button" data-animation="orbit animation" aria-label="Play orbit animation" aria-describedby="orbit-caption">
             <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/orbit-demo.webp" aria-hidden="true">
               <source src="media/orbit-demo.mp4" type="video/mp4">
@@ -70,7 +84,10 @@
           </button>
         </figure>
         <figure class="showcase" id="spider-demo">
-          <figcaption id="spider-caption"><span class="scene-num" aria-hidden="true">02</span> Spider legs in motion</figcaption>
+          <figcaption>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="4" ry="5" fill="currentColor"/><path d="M9 10 5 7 6 3m9 7 4-3-1-4M8 12 4 10 2 8m14 4 4-2 2-2M8 13l-4 2-2 3m14-5 4 2 2 3M9 16l-3 2v3m9-5 3 2v3"/></svg><span id="spider-caption">Spider legs</span>
+            <button type="button" class="expand" hidden aria-label="Enlarge spider legs demo" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+          </figcaption>
           <button class="showcase-toggle" type="button" data-animation="spider legs animation" aria-label="Play spider legs animation" aria-describedby="spider-caption">
             <video width="604" height="564" muted playsinline loop preload="metadata" poster="media/spider-demo.webp" aria-hidden="true">
               <source src="media/spider-demo.mp4" type="video/mp4">
@@ -78,58 +95,76 @@
           </button>
         </figure>
       </div>
-      <div class="hero-caption"><p>Orbiting friends and an eight-legged cursor. Free, open source, and built for Linux.</p><p>Tap a demo to pause or resume.</p></div>
+      <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Click a demo to pause or play</p>
+      <dialog class="demo-dialog" aria-labelledby="demo-title">
+        <div class="dialog-bar"><strong id="demo-title"></strong><button class="close" type="button" aria-label="Close demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+        <button class="showcase-toggle" type="button" data-animation="enlarged demo" aria-label="Play enlarged demo"><video width="604" height="564" muted playsinline loop aria-hidden="true"></video></button>
+      </dialog>
     </section>
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <div class="section-bar"><p>02 / Features</p><p>Pick what moves</p></div>
-      <h2 class="display" id="features-title">Make it <em>yours.</em></h2>
+      <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Features</p>
+      <h2 id="features-title">A little more <em>personality.</em></h2>
       <div class="feature-grid">
-        <article class="feature"><span class="feature-index" aria-hidden="true">01</span><h3>Find your orbit.</h3><p>Set the glide and distance, or send up to five companions into orbit. Start with Honey Bee, Moon Moth, or Mint Glider and make the colors your own.</p></article>
-        <article class="feature"><span class="feature-index" aria-hidden="true">02</span><h3>Walk on eight legs.</h3><p>Tune the joints, bend, and glide. For a walking cursor on its own, leave <strong>Spider mode</strong> on and turn off <strong>Show companion</strong>.</p></article>
-        <article class="feature"><span class="feature-index" aria-hidden="true">03</span><h3>Make yourself at home.</h3><p>Choose <strong>Sofa only</strong> for a toolbar resting place, tuck into bed, or start a pillow fight. In Firefox, the mansion appears to the right of a YouTube video in Theater mode when there’s room and KDE allows capture.</p></article>
+        <article>
+          <img src="media/swarm.svg" alt="" width="136" height="100" loading="lazy">
+          <h3>Find your orbit</h3>
+          <p>Send up to five friends into orbit, or let one follow close behind. Pick Honey Bee, Moon Moth, or Mint Glider and choose your own colors and wings.</p>
+        </article>
+        <article>
+          <img src="media/walker.svg" alt="" width="136" height="111" loading="lazy">
+          <h3>Walk on eight legs</h3>
+          <p>Tune the reach, bend, and glide of your cursor’s legs. Want just the legs? Leave <strong>Spider mode</strong> on and turn off <strong>Show companion</strong>.</p>
+        </article>
+        <article>
+          <img src="media/sofa.svg" alt="" width="136" height="100" loading="lazy">
+          <h3>Take a break</h3>
+          <p>Pick <strong>Sofa only</strong> to rest on the toolbar. In Firefox, <a href="guide.html#resting-place">Mansion mode</a> puts a home to the right of a YouTube video in Theater mode when there’s room and KDE allows capture.</p>
+        </article>
       </div>
     </section>
-    <section class="wrap section" id="settings" aria-labelledby="settings-title">
-      <div class="section-bar"><p>03 / Settings</p><p>Companion &amp; cursor</p></div>
-      <div class="settings">
-        <div class="settings-copy">
-          <h2 class="display" id="settings-title">Two ways <em>to move.</em></h2>
-          <p>Set how friends follow without changing your own pointer, or tune your walking cursor on its own page. Both work independently.</p>
-        </div>
-        <div class="preview-grid">
-          <figure><a href="media/companion.webp"><img src="media/companion.webp" width="780" height="650" loading="lazy" alt="Companion Motion settings, with orbit and follow controls"></a><figcaption>Companion motion</figcaption></figure>
-          <figure><a href="media/spider.webp"><img src="media/spider.webp" width="780" height="650" loading="lazy" alt="Spider legs settings with separate Show companion and Spider mode toggles"></a><figcaption>Spider legs</figcaption></figure>
-        </div>
-      </div>
-    </section>
-    <section class="install-band" id="install" aria-labelledby="install-title">
-      <div class="wrap section">
-        <div class="section-bar"><p>04 / Get started</p><p>Linux · KDE Plasma Wayland</p></div>
-        <div class="install-grid">
-          <div>
-            <h2 class="display" id="install-title">Meet your <em>new friends.</em></h2>
-            <p>Build from source on Linux with KDE Plasma 6 on Wayland and XWayland. The native module must match your KWin version, so start with the install guide.</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Install guide <span aria-hidden="true">↗</span></a>
-              <a class="button secondary" href="https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.5">Source preview 5</a>
-            </div>
-            <p class="install-help"><a href="guide.html#compatibility">Check compatibility and common questions</a></p>
+    <section id="settings" aria-labelledby="settings-title">
+      <div class="wrap section settings">
+        <div>
+          <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Settings</p>
+          <h2 id="settings-title">Make it <em>yours.</em></h2>
+          <p>Adjust how your friends move without changing your pointer. Or give your pointer legs. Both work independently.</p>
+          <div class="choices" role="group" aria-label="Settings screenshots" hidden>
+            <button type="button" aria-pressed="true" aria-controls="motion-settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="11" ry="5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="8" r="1.6" fill="currentColor"/></g></svg> Motion &amp; orbit</button>
+            <button type="button" aria-pressed="false" aria-controls="spider-settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="4" ry="5" fill="currentColor"/><path d="M9 10 5 7 6 3m9 7 4-3-1-4M8 12 4 10 2 8m14 4 4-2 2-2M8 13l-4 2-2 3m14-5 4 2 2 3M9 16l-3 2v3m9-5 3 2v3"/></svg> Spider legs</button>
           </div>
-          <div class="terminal"><p>TERMINAL <span aria-hidden="true">● ● ●</span></p><pre aria-label="Install commands"><code>git clone https://github.com/TheAbsoluteInterface/mouse-friends.git
+        </div>
+        <div class="previews">
+          <a id="motion-settings" href="media/companion.webp"><img src="media/companion.webp" width="780" height="650" loading="lazy" alt="Companion Motion settings, with orbit and follow controls"></a>
+          <a id="spider-settings" href="media/spider.webp"><img src="media/spider.webp" width="780" height="650" loading="lazy" alt="Spider legs settings with separate Show companion and Spider mode toggles"></a>
+        </div>
+      </div>
+    </section>
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap section install-grid">
+        <div>
+          <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Install</p>
+          <h2 id="install-title">Meet your <em>friends.</em></h2>
+          <p>Build from source on Linux with KDE Plasma 6 on Wayland, XWayland, and systemd user services. The native module must match your KWin version. Check the install guide for dependencies first.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Install guide <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.5">Source preview 5</a>
+          </div>
+          <a class="install-help" href="guide.html#compatibility">Will it work on my desktop?</a>
+        </div>
+        <div class="terminal"><p><span>Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></p><pre aria-label="Install commands"><code>git clone https://github.com/TheAbsoluteInterface/mouse-friends.git
 cd mouse-friends
 ./scripts/install.sh
 ~/.local/bin/mouse-friends settings</code></pre></div>
-        </div>
       </div>
     </section>
   </main>
   <footer class="wrap footer">
-    <a class="brand" href="./"><img src="media/icon.svg" width="28" height="28" alt="">Mouse Friends</a>
-    <p>Free to use. Donations are optional.</p>
-    <div><a href="guide.html">Questions &amp; answers</a><a href="project.md">Plain-text guide</a><a href="https://github.com/sponsors/TheAbsoluteInterface">Donate</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="#top">Back to top ↑</a></div>
+    <a class="brand" href="./"><img src="media/friends.svg" width="46" height="41" alt="">Mouse Friends</a>
+    <nav aria-label="Footer">
+      <a href="guide.html">FAQ</a><a href="project.md">Plain-text guide</a><a href="https://github.com/TheAbsoluteInterface/mouse-friends/issues">Report an issue</a><a href="https://github.com/sponsors/TheAbsoluteInterface">Donate</a><a href="#top">Back to top ↑</a>
+    </nav>
   </footer>
   <div class="ruler" id="scroll-ruler" hidden>
-    <span class="ruler-name" aria-hidden="true">SCROLL</span>
     <div class="ruler-track">
       <div class="ruler-ticks" aria-hidden="true"></div>
       <span class="ruler-marker" aria-hidden="true">0%</span>

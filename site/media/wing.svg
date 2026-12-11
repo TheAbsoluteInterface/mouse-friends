@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 310" fill="none" stroke="#211f20" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A dotted flight path that loops behind the bee -->
+  <path d="M-12 164C24 243 127 260 136 212C143 169 81 181 97 239S226 297 263 194" stroke-width="2.8" stroke-dasharray="7 10"/>
+  <g stroke-width="3.5">
+    <path fill="#ffcf43" d="M160 30Q162 58 186 61Q162 65 160 92Q155 66 133 62Q156 57 160 30Z"/>
+    <path fill="#ff98be" d="M326 209Q328 226 343 229Q329 231 326 250Q323 232 308 229Q323 227 326 209Z"/>
+    <path d="M65 108v18m-9-9h18M346 83v14m-7-7h14"/>
+    <circle fill="#bfa7ff" cx="211" cy="291" r="4.7"/>
+  </g>
+  <g transform="rotate(12 246 140)" stroke-width="5.2">
+    <path d="M217 122C185 128 142 93 160 79C180 64 211 98 217 122Z" fill="#fbffff"/>
+    <path d="M223 116C189 103 172 51 201 51C231 50 231 94 223 116Z" fill="#bce5ff"/>
+    <path d="M219 108L202 77M198 114L179 99" stroke-width="3"/>
+    <path d="M217 104Q222 75 249 65M257 99Q264 65 291 65" stroke-width="4"/>
+    <g fill="#211f20"><circle cx="249" cy="65" r="5"/><circle cx="291" cy="65" r="5"/></g>
+    <path d="M303 71Q309 69 309 76L298 226Q297 237 288 229L258 197L236 239Q233 245 227 242L190 221Q185 218 188 212L214 172L165 161Q153 158 162 151Z" fill="#211f20"/>
+    <path d="M302 65Q308 63 308 70L297 220Q296 231 287 223L257 191L235 233Q232 239 226 236L189 215Q184 212 187 206L213 166L164 155Q152 152 161 145Z" fill="#ffcf43"/>
+    <path d="M213 166l44 25-8 16-46-26zM196 193l46 27-4 7-47-27z" fill="#211f20" stroke-width="2"/>
+    <path d="M194 138l66-37" stroke="#fff1b0" stroke-width="6.3"/>
+    <path d="M246 133v10m37-9v10" stroke-width="8.6"/>
+    <path d="M256 151q7.5 12 16 0" stroke-width="4.5"/>
+    <g fill="#ff9278" stroke="none"><ellipse cx="237" cy="152" rx="9" ry="6"/><ellipse cx="290" cy="154" rx="8" ry="6"/></g>
+  </g>
+</svg>

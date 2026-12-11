@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 310" fill="none" stroke="#211f20" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="3.5">
+    <path fill="#ffcf43" d="M294 34Q297 65 322 69Q296 72 294 103Q289 74 265 69Q290 64 294 34Z"/>
+    <path fill="#c3a5ff" d="M50 195Q52 214 68 216Q52 219 50 237Q47 219 32 216Q48 213 50 195Z"/>
+    <path d="M219 37v17m-8.5-8.5h17M342 176v17m-8.5-8.5h17"/>
+    <circle fill="#ffa2c3" cx="256" cy="273" r="5"/>
+    <path d="M35 110l21 9m-8-32 17 20M75 78l3 19" stroke-width="4.7"/>
+  </g>
+  <g transform="rotate(-10 174 158)">
+    <defs><g id="legs">
+      <path d="M146 160L99 129 64 149 62 168M145 172L90 168 66 192 67 211M151 182L111 203 100 232 110 248M165 189L144 222 146 249 164 262M190 133L229 91 259 95 271 113M207 155L258 135 294 156 297 177M218 175L274 180 294 209 289 230M205 192L245 210 254 239 241 256"/>
+    </g>
+    </defs><use href="#legs" stroke-width="14"/><use href="#legs" stroke="#b491ff" stroke-width="5"/>
+    <g fill="#211f20" stroke-width="3"><circle cx="62" cy="168" r="6"/><circle cx="67" cy="211" r="6"/><circle cx="110" cy="248" r="6"/><circle cx="164" cy="262" r="6"/><circle cx="271" cy="113" r="6"/><circle cx="297" cy="177" r="6"/><circle cx="289" cy="230" r="6"/><circle cx="241" cy="256" r="6"/></g>
+    <path d="M97 49Q98 41 105 47L249 160Q257 167 246 170L195 178 223 226Q225 231 220 234L185 255Q182 257 178 252L153 203 113 239Q106 246 105 235Z" fill="#211f20" stroke-width="5"/>
+    <path d="M96 42Q97 34 104 40L248 153Q256 160 245 163L194 171 222 219Q224 224 219 227L184 248Q181 250 177 245L152 196 112 232Q105 239 104 228Z" fill="#bfa2ff" stroke-width="5"/>
+    <path d="M106 218L154 182 189 244 180 248 152 196 107 234ZM190 161L244 153 249 158 194 171Z" fill="#9670df" stroke="none"/>
+    <path d="M96 42Q97 34 104 40L248 153Q256 160 245 163L194 171 222 219Q224 224 219 227L184 248Q181 250 177 245L152 196 112 232Q105 239 104 228Z" stroke-width="5"/>
+    <path stroke="#e9dfff" stroke-width="6.7" d="M111 67l3 47m1 13v2"/>
+    <path stroke-width="9.5" d="M133 140v10m45-10v10"/>
+    <path stroke-width="4.6" d="M145 157q10 16 21 0"/>
+    <path stroke="#fff" stroke-width="3" d="M149 164l2 5m10-5-1 5"/>
+    <g fill="#ff98b6" stroke="none"><ellipse cx="124" cy="160" rx="10" ry="6"/><ellipse cx="187" cy="160" rx="10" ry="6"/></g>
+  </g>
+</svg>
