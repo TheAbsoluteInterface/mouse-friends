@@ -1,18 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-if [[ ${EUID} == 0 ]]; then echo 'Run this as your desktop user, not root.' >&2; exit 1; fi
-case "${1:-}" in
-    '') ;;
-    --skip-build) ;;
-    *) echo 'Usage: scripts/install.sh [--skip-build]' >&2; exit 2 ;;
+case "$#:${1:-}" in
+    1:--check) exec "$root/scripts/check-kde.sh" ;;
+    0:|1:--skip-build) "$root/scripts/check-kde.sh" "$@" ;;
+    *) echo 'Usage: scripts/install.sh [--check | --skip-build]' >&2; exit 2 ;;
 esac
-if systemctl --user is-active --quiet mouse-friends.service; then
-    echo 'Stop Mouse Friends with mouse-friends stop before replacing its plugin.' >&2
-    exit 1
-fi
-# Check the user manager before copying any files (a graphical systemd user session is required).
-systemctl --user show-environment >/dev/null
 if [[ ${1:-} != --skip-build ]]; then "$root/build.sh"; fi
 for file in mouse-friends mouse-friends-settings mouse_friends_platform.so; do
     [[ -f "$root/target/release/$file" ]] || { echo "Missing build output: $file" >&2; exit 1; }

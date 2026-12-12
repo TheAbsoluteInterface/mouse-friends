@@ -272,9 +272,11 @@ mod tests {
         let ctx = egui::Context::default();
         let mut look = Look::default();
         let mut position = Pos2::ZERO;
-        let _ = ctx.run_ui(egui::RawInput::default(), |ui| {
+        let mut initial = ctx.run_ui(egui::RawInput::default(), |ui| {
             position = look.donate(ui).rect.center();
         });
+        // This headless click test has no renderer to consume texture updates.
+        initial.textures_delta.clear();
         let press = |pressed| egui::Event::PointerButton {
             pos: position,
             button: egui::PointerButton::Primary,
@@ -285,15 +287,17 @@ mod tests {
             events,
             ..Default::default()
         };
-        let _ = ctx.run_ui(
+        let mut pressed = ctx.run_ui(
             frame(vec![egui::Event::PointerMoved(position), press(true)]),
             |ui| {
                 look.donate(ui);
             },
         );
-        let opened = ctx.run_ui(frame(vec![press(false)]), |ui| {
+        pressed.textures_delta.clear();
+        let mut opened = ctx.run_ui(frame(vec![press(false)]), |ui| {
             look.donate(ui);
         });
+        opened.textures_delta.clear();
         assert!(opened.platform_output.commands.iter().any(|command| matches!(
             command,
             egui::OutputCommand::OpenUrl(url) if url.url == "https://github.com/sponsors/TheAbsoluteInterface"
