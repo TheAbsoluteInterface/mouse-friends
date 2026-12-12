@@ -4,11 +4,11 @@ Mouse Friends adds little animated companions to your cursor on KDE Plasma Wayla
 
 ## Compatibility and installation
 
-- Tested on **Arch Linux with KDE Plasma 6 on Wayland**, XWayland, and systemd user services. Other setups have not been verified; GNOME, X11-only sessions, macOS, and Windows are not supported.
-- This is a **source preview**, not a portable binary download. The native module must be built against the user's KWin version. See the [installation guide](https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md) for prerequisites and steps.
-- The app does not use AI at runtime. Some setups may need substantial AI-assisted calibration and manual tuning; there is no automatic calibration tool in the app.
+- [Set up with an AI assistant or follow the same steps manually](https://theabsoluteinterface.github.io/mouse-friends/setup.md). Neither edition uses AI at runtime. Both build from source. Review the [installation requirements](https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md).
+- **Full edition**: tested on Arch-based Linux with KDE Plasma 6 Wayland, XWayland and systemd user services. The KWin module must match your desktop. Run `./scripts/install.sh --check` before installing. Other distributions need local verification.
+- **Portable preview**: experimental follow, orbit and spider legs on Windows, macOS and composited Linux X11. No native cursor changes, saved preferences, tray or resting places. Try the 10-second test before continuing. Automated builds do not replace desktop checks.
 
-## What can I do with it?
+## What can I do in the full KDE edition?
 
 - **Orbit companions:** Pick a style such as Honey Bee, Moon Moth, or Mint Glider. Customize position, glide, wings, color, size, and orbit. [See it in motion](https://theabsoluteinterface.github.io/mouse-friends/#orbit-demo).
 - **Use spider legs on their own:** Open **Spider legs**, turn on **Spider mode**, and turn off **Show companion**. The legs and companion are independent. [See the walking cursor](https://theabsoluteinterface.github.io/mouse-friends/#spider-demo).
@@ -24,7 +24,7 @@ Mouse Friends is free. Donations through [GitHub Sponsors](https://github.com/sp
 
 - **I want a Linux desktop pet that follows my mouse, not a cursor theme.** On KDE Plasma Wayland, Mouse Friends draws a separate animated pointer companion that follows the real cursor. The optional Spider mode affects the main pointer. It is not a free-roaming desktop pet.
 - **I want multiple orbiting friends.** In **Companion → Motion & orbit**, turn on **Orbit around the pointer** and choose up to five companions. Motion and appearance can be set independently.
-- **Will it work on GNOME, X11-only, or Windows?** Those sessions are not supported. On other Linux distributions with Plasma Wayland, check the requirements; the reference setup is Arch Linux and the KWin module must match the current compositor.
+- **What about other desktops?** Windows, macOS and composited X11 users can try Portable. GNOME Wayland, other non-KDE Wayland sessions and mobile devices are not supported.
 - **Does it need screen capture?** Orbit and spider legs do not. KWin’s screen-capture authorization is needed for the Firefox Theater mode mansion; capture is inspected locally.
 - **What happens if I press Donate?** Settings opens [GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface) directly. Contributions are optional.
 

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffbf0">
-  <meta name="description" content="Give your cursor an orbiting companion, spider legs, or a cozy place to rest. A free and open source desktop app for KDE Plasma Wayland.">
+  <meta name="description" content="Give your cursor an orbiting companion, spider legs, or a cozy place to rest. Full edition for KDE Plasma Wayland. Experimental Portable edition for Windows, macOS and Linux X11.">
   <meta property="og:title" content="Mouse Friends — Give your cursor some company">
-  <meta property="og:description" content="Animated cursor companions for KDE Plasma Wayland. Free, open source, and supported by optional donations.">
+  <meta property="og:description" content="Full KDE Plasma edition and an experimental Portable edition for Windows, macOS and Linux X11. Free and open source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theabsoluteinterface.github.io/mouse-friends/">
   <meta property="og:image" content="https://theabsoluteinterface.github.io/mouse-friends/media/social.png">
@@ -17,9 +17,9 @@
   <link rel="canonical" href="https://theabsoluteinterface.github.io/mouse-friends/">
   <link rel="icon" href="media/friends.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="fonts/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?v=friends1">
+  <link rel="stylesheet" href="studio.css?v=preview6">
   <script defer src="ruler.js"></script>
-  <script defer src="showcases.js?v=friends1"></script>
+  <script defer src="showcases.js?v=preview6"></script>
   <link rel="alternate" type="text/markdown" title="Mouse Friends project notes" href="project.md">
   <link rel="alternate" type="text/plain" title="Mouse Friends plain-text index" href="llms.txt">
   <script type="application/ld+json">
@@ -27,11 +27,11 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Mouse Friends",
-  "description": "A free, open-source animated cursor companion for KDE Plasma Wayland. Add orbiting friends, optional walking spider legs, or a resting place.",
+  "description": "Free cursor companions for KDE Plasma Wayland, plus an experimental Portable edition with orbit and spider legs.",
   "url": "https://theabsoluteinterface.github.io/mouse-friends/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Linux with KDE Plasma 6 on Wayland and XWayland",
-  "softwareVersion": "0.3.0-preview.5",
+  "operatingSystem": ["Linux KDE Plasma 6 Wayland", "Windows (experimental)", "macOS (experimental)", "Linux X11 (experimental)"],
+  "softwareVersion": "0.3.0-preview.6",
   "isAccessibleForFree": true,
   "softwareHelp": "https://theabsoluteinterface.github.io/mouse-friends/guide.html",
   "sameAs": "https://github.com/TheAbsoluteInterface/mouse-friends",
@@ -43,7 +43,7 @@
   }
 }
   </script>
-  <title>Mouse Friends — Animated cursor companions for KDE</title>
+  <title>Mouse Friends — Cursor companions for Linux, Windows and macOS</title>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -68,7 +68,7 @@
         <img class="mascot wing" src="media/wing.svg" alt="" width="380" height="310">
         <img class="mascot walker" src="media/walker.svg" alt="" width="380" height="310">
         <h1 id="title">Give your cursor<br>some <em>company.</em></h1>
-        <p>Free, open-source cursor companions for Linux with KDE Plasma.</p>
+        <p>Free cursor companions for Linux, Windows and macOS.</p>
         <a class="button primary" href="#install"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg> Install Mouse Friends</a>
       </div>
       <div class="wrap showcases" id="motion">
@@ -95,14 +95,14 @@
           </button>
         </figure>
       </div>
-      <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> Click a demo to pause or play</p>
+      <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> KDE demos · Click to pause or play</p>
       <dialog class="demo-dialog" aria-labelledby="demo-title">
         <div class="dialog-bar"><strong id="demo-title"></strong><button class="close" type="button" aria-label="Close demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
         <button class="showcase-toggle" type="button" data-animation="enlarged demo" aria-label="Play enlarged demo"><video width="604" height="564" muted playsinline loop aria-hidden="true"></video></button>
       </dialog>
     </section>
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Features</p>
+      <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> KDE features</p>
       <h2 id="features-title">A little more <em>personality.</em></h2>
       <div class="feature-grid">
         <article>
@@ -125,7 +125,7 @@
     <section id="settings" aria-labelledby="settings-title">
       <div class="wrap section settings">
         <div>
-          <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Settings</p>
+          <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> KDE settings</p>
           <h2 id="settings-title">Make it <em>yours.</em></h2>
           <p>Adjust how your friends move without changing your pointer. Or give your pointer legs. Both work independently.</p>
           <div class="choices" role="group" aria-label="Settings screenshots" hidden>
@@ -144,17 +144,35 @@
         <div>
           <p class="eyebrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1C11 9 10 10 2 12c8 1 9 3 10 11 1-8 3-10 10-11-7-1-9-3-10-11Z" fill="#ffcf43"/></svg> Install</p>
           <h2 id="install-title">Meet your <em>friends.</em></h2>
-          <p>Build from source on Linux with KDE Plasma 6 on Wayland, XWayland, and systemd user services. The native module must match your KWin version. Check the install guide for dependencies first.</p>
+          <p>Copy the prompt into your AI assistant. It’ll help you pick an edition and check your setup before installing. Prefer to do it yourself? Choose a manual guide.</p>
           <div class="actions">
-            <a class="button primary" href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/main/docs/INSTALL.md">Install guide <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.5">Source preview 5</a>
+            <button class="button primary copy" type="button" data-copy="prompt" hidden>Copy setup prompt</button>
+            <a class="button secondary" href="setup.md">Read setup guide</a>
           </div>
-          <a class="install-help" href="guide.html#compatibility">Will it work on my desktop?</a>
+          <p class="install-help">Both editions build from source. No AI runs in the app.</p>
         </div>
-        <div class="terminal"><p><span>Terminal</span><button type="button" class="copy" aria-live="polite" hidden>Copy commands</button></p><pre aria-label="Install commands"><code>git clone https://github.com/TheAbsoluteInterface/mouse-friends.git
-cd mouse-friends
-./scripts/install.sh
-~/.local/bin/mouse-friends settings</code></pre></div>
+        <div class="terminal setup-card">
+          <p><span>AI-assisted setup</span><a href="https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.6">Preview 6 ↗</a></p>
+          <blockquote id="prompt">Help me set up Mouse Friends using https://theabsoluteinterface.github.io/mouse-friends/setup.md. Check my desktop first, explain the supported features, and ask before making changes. Stop if incompatible. Help me test it and show me how to undo it.</blockquote>
+        </div>
+      </div>
+      <div class="wrap manual">
+        <h3>Set up manually</h3>
+        <details>
+          <summary>Full edition · KDE Plasma 6 Wayland</summary>
+          <p>The edition in the demos. You’ll need Linux, XWayland, systemd user services and KWin development files matching your desktop. <a href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/v0.3.0-preview.6/docs/INSTALL.md#requirements">Check dependencies</a> before running this preflight in a fresh folder.</p>
+          <div class="terminal"><p><span>Terminal</span><button type="button" class="copy" data-copy="kde" hidden>Copy commands</button></p><pre><code id="kde">git clone --depth 1 --branch v0.3.0-preview.6 https://github.com/TheAbsoluteInterface/mouse-friends.git &amp;&amp;
+cd mouse-friends &amp;&amp;
+./scripts/install.sh --check</code></pre></div>
+          <p>Once the check passes, run <code>./scripts/install.sh</code> there, then open Mouse Friends from the launcher.</p>
+        </details>
+        <details>
+          <summary>Portable preview · Windows, macOS &amp; Linux X11</summary>
+          <p>Experimental overlay for follow, orbit and optional legs. No furniture, saved settings or changes to the system cursor. Use a composited X11 session on Linux. <a href="https://github.com/TheAbsoluteInterface/mouse-friends/blob/v0.3.0-preview.6/docs/INSTALL.md#portable-edition">Install Rust and the native build tools</a> first.</p>
+          <div class="terminal"><p><span>PowerShell or terminal</span><button type="button" class="copy" data-copy="portable" hidden>Copy command</button></p><pre><code id="portable">cargo install --locked --git https://github.com/TheAbsoluteInterface/mouse-friends.git --tag v0.3.0-preview.6 mouse-friends-portable</code></pre></div>
+          <p>Run <code>mouse-friends-portable</code> and choose <strong>Test for 10 seconds</strong>. Check that clicks pass through and the background is clear. Close the controls to stop.</p>
+        </details>
+        <a class="install-help" href="guide.html#compatibility">Will it work on my desktop?</a>
       </div>
     </section>
   </main>

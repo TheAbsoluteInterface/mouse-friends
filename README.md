@@ -1,8 +1,16 @@
 # Mouse Friends
 
-**Animated cursor companions for KDE Plasma Wayland.** Give your pointer a little company, send friends into orbit, or make your own cursor walk on spider legs.
+**Animated cursor companions for your desktop.** Give your pointer a little company, send friends into orbit, or make your own cursor walk on spider legs.
 
-[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 5](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.5) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
+[Website](https://theabsoluteinterface.github.io/mouse-friends/) · [Source preview 6](https://github.com/TheAbsoluteInterface/mouse-friends/releases/tag/v0.3.0-preview.6) · [Install](docs/INSTALL.md) · [Support the project](https://theabsoluteinterface.github.io/mouse-friends/support.html)
+
+## Set up with one prompt
+
+Paste this into your AI assistant, or follow the [same guide yourself](https://theabsoluteinterface.github.io/mouse-friends/setup.md):
+
+> Help me set up Mouse Friends using https://theabsoluteinterface.github.io/mouse-friends/setup.md. Check my desktop first, explain the supported features, and ask before making changes. Stop if incompatible. Help me test it and show me how to undo it.
+
+**Full KDE edition** — Linux with KDE Plasma 6 on Wayland. **Portable preview** — experimental follow, orbit and optional legs on Windows, macOS and composited Linux X11. No AI needed at runtime. The recordings and customization features below show the full edition.
 
 | Companions in orbit | Spider legs in motion |
 | --- | --- |
@@ -17,7 +25,7 @@
 
 ## Get started
 
-This is a **source preview** for Linux with **KDE Plasma 6 on Wayland, XWayland, and systemd user services**. The KWin plugin must be built against your running KWin version. See [installation and compatibility](docs/INSTALL.md) before building, or read the [common questions](https://theabsoluteinterface.github.io/mouse-friends/guide.html). GNOME, X11-only sessions, Windows, and macOS are not supported.
+Both editions are source previews. [Choose your edition and check prerequisites](docs/INSTALL.md) or read the [FAQ](https://theabsoluteinterface.github.io/mouse-friends/guide.html). The full edition needs KWin development files matching your desktop, XWayland and systemd user services. Portable uses a click-through overlay with a timed trial instead of modifying your cursor. Other Wayland desktops and mobile devices are not supported.
 
 ## Contribute or donate
 

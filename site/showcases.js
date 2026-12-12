@@ -60,20 +60,21 @@ selectPreview(choices.firstElementChild);
 choices.hidden = false;
 for (const button of choices.children) button.addEventListener('click', () => selectPreview(button));
 
-const copy = document.querySelector('.copy');
-if (navigator.clipboard?.writeText) {
+for (const copy of document.querySelectorAll('[data-copy]')) {
+  const target = document.getElementById(copy.dataset.copy);
+  const original = copy.textContent;
   copy.hidden = false;
+  copy.setAttribute('aria-live', 'polite');
   let reset;
   copy.addEventListener('click', async () => {
     clearTimeout(reset);
-    const code = document.querySelector('.terminal code');
     try {
-      await navigator.clipboard.writeText(code.textContent);
+      await navigator.clipboard.writeText(target.textContent);
       copy.textContent = 'Copied!';
     } catch {
-      window.getSelection().selectAllChildren(code);
+      window.getSelection().selectAllChildren(target);
       copy.textContent = 'Copy selected text';
     }
-    reset = setTimeout(() => { copy.textContent = 'Copy commands'; }, 2200);
+    reset = setTimeout(() => { copy.textContent = original; }, 2200);
   });
 }
