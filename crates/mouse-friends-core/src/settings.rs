@@ -1,5 +1,6 @@
 //! Backward-compatible preferences. Unknown keys never reach application logic.
 use serde_json::{Map, Value};
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::{
     collections::BTreeMap,
@@ -110,16 +111,18 @@ pub fn save(path: &Path, settings: &Map<String, Value>) -> io::Result<()> {
     fs::create_dir_all(parent)?;
     let temporary = path.with_extension(format!("{}.tmp", std::process::id()));
     let write = (|| {
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&temporary)?;
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        options.mode(0o600);
+        let mut file = options.open(&temporary)?;
         serde_json::to_writer_pretty(&mut file, settings)?;
         file.write_all(b"\n")?;
         file.sync_all()?;
         fs::rename(&temporary, path)?;
-        std::fs::File::open(parent)?.sync_all()
+        #[cfg(unix)]
+        std::fs::File::open(parent)?.sync_all()?;
+        Ok(())
     })();
     if write.is_err() {
         let _ = fs::remove_file(temporary);

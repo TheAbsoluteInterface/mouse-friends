@@ -1667,6 +1667,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "mouse-friends-portable"
+version = "0.3.0-preview.5"
+dependencies = [
+ "core-graphics",
+ "eframe",
+ "mouse-friends-core",
+ "windows-sys 0.61.2",
+ "x11rb",
+]
+
+[[package]]
 name = "mouse-friends-settings"
 version = "0.3.0-preview.5"
 dependencies = [

@@ -1,0 +1,33 @@
+name: Portable preview
+on:
+  push:
+    paths: ['crates/mouse-friends-portable/**', 'crates/mouse-friends-core/**', 'Cargo.*', '.github/workflows/portable.yml']
+  pull_request:
+    paths: ['crates/mouse-friends-portable/**', 'crates/mouse-friends-core/**', 'Cargo.*', '.github/workflows/portable.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      CARGO_PROFILE_RELEASE_LTO: 'false'
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+      CARGO_PROFILE_RELEASE_STRIP: debuginfo
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable --no-self-update
+      - run: cargo +stable test --locked --release -p mouse-friends-core -p mouse-friends-portable
+      - run: cargo +stable build --locked --release -p mouse-friends-portable
+      - uses: actions/upload-artifact@v5
+        with:
+          name: portable-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: |
+            target/release/mouse-friends-portable
+            target/release/mouse-friends-portable.exe
