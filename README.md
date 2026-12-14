@@ -23,6 +23,14 @@ Paste this into your AI assistant, or follow the [same guide yourself](https://t
 - **Walk on spider legs.** Customize the leg joints, bend, span, and motion separately. Turn off **Show companion** while leaving **Spider mode** on to use just the legs.
 - **Give your friends a place to rest.** Choose **Sofa only** for a toolbar resting place without the mansion, or tuck into bed and start a pillow fight. In Firefox, the interactive mansion appears in the space to the right of a YouTube video in Theater mode, when the layout leaves enough room and KWin permits screen capture.
 
+### Moonflower House · KDE edition on `main`
+
+Visit the fireside lounge, order a treat at the café, or start a movie in the velvet cinema. Try the bookshelf, bath and courtyard fountain to see what changes. The redesigned mansion keeps the same footprint and uses your existing sofa and bed settings.
+
+<p align="center">
+  <img src="assets/moonflower-house.webp" width="480" alt="Moonflower House at rest on the left and in use on the right, with a movie playing, a book open, bubbles in the bath and the fountain running.">
+</p>
+
 ## Get started
 
 Both editions are source previews. [Choose your edition and check prerequisites](docs/INSTALL.md) or read the [FAQ](https://theabsoluteinterface.github.io/mouse-friends/guide.html). The full edition needs KWin development files matching your desktop, XWayland and systemd user services. Portable uses a click-through overlay with a timed trial instead of modifying your cursor. Other Wayland desktops and mobile devices are not supported.

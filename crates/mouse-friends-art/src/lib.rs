@@ -79,17 +79,34 @@ pub fn render_svg(svg: &str, width: u32, height: u32) -> Result<Pixmap> {
     Ok(picture)
 }
 
+const REFRESHMENTS: [&str; 16] = [
+    "Honey cake",
+    "Strawberries",
+    "Tiny croissant",
+    "Popcorn",
+    "Iced lemonade",
+    "Peach iced tea",
+    "Sparkling water",
+    "Berry smoothie",
+    "Mint cooler",
+    "Sunset spritz",
+    "Cherry fizz",
+    "Coconut cooler",
+    "Honey latte",
+    "Hot chocolate",
+    "Chamomile tea",
+    "Iced coffee",
+];
+
 struct HouseRaster {
     scale: f32,
     palette: Palette,
     floor: Pixmap,
-    patches: HashMap<String, Vec<(tiny_skia::IntRect, Pixmap)>>,
 }
 
 pub struct Art {
     house: Option<HouseRaster>,
     trees: HashMap<(String, Palette), usvg::Tree>,
-    manifest: Value,
     slots: Value,
 }
 impl Default for Art {
@@ -97,7 +114,6 @@ impl Default for Art {
         Self {
             house: None,
             trees: HashMap::new(),
-            manifest: serde_json::from_str(include_str!("../assets/manifest.json")).unwrap(),
             slots: serde_json::from_str(include_str!("../assets/palette.json")).unwrap(),
         }
     }
@@ -154,59 +170,6 @@ impl Art {
         );
         Ok(canvas)
     }
-    fn patch(
-        &mut self,
-        target: &mut Pixmap,
-        name: &str,
-        scale: f32,
-        palette: Palette,
-    ) -> Result<()> {
-        if !self.house.as_ref().unwrap().patches.contains_key(name) {
-            let source = self.render(name, scale, palette)?;
-            // Each variant SVG describes a whole house. Keep only the rooms or
-            // objects that this variant paints into the finished floor plan.
-            self.trees.remove(&(name.to_owned(), palette));
-            let mut patches = Vec::new();
-            for clip in self.manifest[name]["clips"]
-                .as_array()
-                .context("Missing patch bounds")?
-            {
-                let scaled = |index: usize| clip[index].as_f64().unwrap() as f32 * scale;
-                let left = scaled(0).floor().max(0.) as u32;
-                let top = scaled(1).floor().max(0.) as u32;
-                let right = ((scaled(0) + scaled(2)).ceil() as u32).min(target.width());
-                let bottom = ((scaled(1) + scaled(3)).ceil() as u32).min(target.height());
-                if let Some(rect) = tiny_skia::IntRect::from_ltrb(
-                    left as i32,
-                    top as i32,
-                    right as i32,
-                    bottom as i32,
-                ) {
-                    if let Some(pixels) = source.clone_rect(rect) {
-                        patches.push((rect, pixels));
-                    }
-                }
-            }
-            self.house
-                .as_mut()
-                .unwrap()
-                .patches
-                .insert(name.to_owned(), patches);
-        }
-        let stride = target.width() as usize * 4;
-        for (rect, pixels) in &self.house.as_ref().unwrap().patches[name] {
-            let left = rect.left() as usize * 4;
-            for (row, bytes) in pixels
-                .data()
-                .chunks_exact(rect.width() as usize * 4)
-                .enumerate()
-            {
-                let start = (row + rect.top() as usize) * stride + left;
-                target.data_mut()[start..start + bytes.len()].copy_from_slice(bytes);
-            }
-        }
-        Ok(())
-    }
     pub fn mansion(&mut self, state: &Value, scale: f32, palette: Palette) -> Result<Pixmap> {
         if self
             .house
@@ -219,58 +182,45 @@ impl Art {
                 scale,
                 palette,
                 floor,
-                patches: HashMap::new(),
             });
         }
         let mut picture = self.house.as_ref().unwrap().floor.clone();
-        if let Some(hover) = state["hovered"].as_str() {
-            let name = format!("mansion-hover-{hover}");
-            if source(&name).is_some() {
-                self.patch(&mut picture, &name, scale, palette)?;
-            }
-        }
+        // Each named group is a transparent layer in the same 260 × 820
+        // coordinate space. render_node normalizes its bounds to (0,0),
+        // so translate back before scaling, including at fractional sizes.
+        let layers = self.tree("mansion-details", palette)?;
+        let mut draw = |id: &str| -> Result<()> {
+            let node = layers
+                .node_by_id(id)
+                .with_context(|| format!("Missing mansion layer {id}"))?;
+            let bounds = node
+                .abs_layer_bounding_box()
+                .context("Empty mansion layer")?;
+            let transform =
+                Transform::from_scale(scale, scale).pre_translate(bounds.x(), bounds.y());
+            resvg::render_node(node, transform, &mut picture.as_mut());
+            Ok(())
+        };
         for key in ["cinema", "cooling", "arcade", "reading", "garden"] {
             if state[key].as_bool().unwrap_or(false) {
-                self.patch(&mut picture, &format!("mansion-{key}"), scale, palette)?;
+                draw(key)?;
             }
         }
         let round = state["game_round"].as_u64().unwrap_or(0) % 4;
         if round > 0 {
-            self.patch(
-                &mut picture,
-                &format!("mansion-game-{round}"),
-                scale,
-                palette,
-            )?;
+            draw(&format!("game-{round}"))?;
         }
-        let choices = [
-            "Honey cake",
-            "Strawberries",
-            "Tiny croissant",
-            "Popcorn",
-            "Iced lemonade",
-            "Peach iced tea",
-            "Sparkling water",
-            "Berry smoothie",
-            "Mint cooler",
-            "Sunset spritz",
-            "Cherry fizz",
-            "Coconut cooler",
-            "Honey latte",
-            "Hot chocolate",
-            "Chamomile tea",
-            "Iced coffee",
-        ];
         if let Some(index) = state["refreshment"]
             .as_str()
-            .and_then(|value| choices.iter().position(|&choice| choice == value))
+            .and_then(|value| REFRESHMENTS.iter().position(|&choice| choice == value))
         {
-            self.patch(
-                &mut picture,
-                &format!("mansion-refreshment-{index}"),
-                scale,
-                palette,
-            )?;
+            draw(&format!("refreshment-{index}"))?;
+        }
+        if let Some(hover) = state["hovered"].as_str() {
+            let id = format!("hover-{hover}");
+            if layers.node_by_id(&id).is_some() {
+                draw(&id)?;
+            }
         }
         Ok(picture)
     }
@@ -296,4 +246,81 @@ pub fn native_image(image: &mouse_friends_core::image::Image) -> Option<Pixmap> 
         data,
         tiny_skia::IntSize::from_wh(image.width, image.height)?,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn mansion_layers_fit_the_original_floor_plan() -> Result<()> {
+        let mut art = Art::default();
+        let palette = Palette::default();
+        for scale in [0.62, 1.0] {
+            let base = art.mansion(&json!({}), scale, palette)?;
+            assert_eq!(base.width(), (260.0 * scale).ceil() as u32);
+            assert_eq!(base.height(), (820.0 * scale).ceil() as u32);
+            for (name, y) in [
+                ("arcade", 50),
+                ("cinema", 387),
+                ("reading", 518),
+                ("cooling", 566),
+                ("garden", 706),
+            ] {
+                let active = art.mansion(&json!({(name): true}), scale, palette)?;
+                let row = (y as f32 * scale) as usize * base.width() as usize;
+                let range = row..row + base.width() as usize;
+                assert_ne!(
+                    &base.pixels()[range.clone()],
+                    &active.pixels()[range],
+                    "{name}"
+                );
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn interactive_variants_are_visible_and_do_not_stick() -> Result<()> {
+        let mut art = Art::default();
+        let mut render = |state| art.mansion(&state, 1., Palette::default());
+        let base = render(json!({}))?;
+        for hover in [
+            "lounge",
+            "snacks",
+            "drinks",
+            "bar",
+            "cinema",
+            "bedroom",
+            "spa",
+            "portal",
+            "lobby",
+            "entrance",
+            "nostalgia",
+            "coffee",
+            "arcade",
+            "library",
+            "games",
+            "garden",
+        ] {
+            let image = render(json!({"hovered":hover}))?;
+            assert!(image.data() != base.data(), "{hover}");
+        }
+        for round in 1..=3 {
+            let image = render(json!({"game_round":round}))?;
+            assert!(image.data() != base.data());
+        }
+        let mut orders = std::collections::HashSet::new();
+        for item in REFRESHMENTS {
+            let image = render(json!({"refreshment":item}))?;
+            let region = tiny_skia::IntRect::from_xywh(91, 210, 42, 37).unwrap();
+            assert!(
+                orders.insert(image.clone_rect(region).unwrap().take()),
+                "{item}"
+            );
+        }
+        assert!(base.data() == render(json!({}))?.data());
+        Ok(())
+    }
 }
